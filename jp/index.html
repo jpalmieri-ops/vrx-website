@@ -106,15 +106,22 @@
     html[lang="ja"] {
       line-break: strict;
       overflow-wrap: break-word;
-      word-break: normal;
+      word-break: auto-phrase;
     }
     html[lang="ja"] h1,
     html[lang="ja"] h2,
-    html[lang="ja"] h3 {
+    html[lang="ja"] h3,
+    html[lang="ja"] .font-serif-display {
       word-break: auto-phrase;
       text-wrap: balance;
-      line-height: 1.32;
+      line-height: 1.34;
       letter-spacing: 0.02em;
+    }
+    html[lang="ja"] p,
+    html[lang="ja"] div,
+    html[lang="ja"] span,
+    html[lang="ja"] li {
+      word-break: auto-phrase;
     }
     html[lang="ja"] p,
     html[lang="ja"] li {
@@ -526,7 +533,7 @@
         </div>
         <div>
           <div class="font-mono-code text-[10px] tracking-[0.2em] uppercase text-[#A3803C] mb-1.5" data-i18n="cred_2_eyebrow">指揮陣の系譜</div>
-          <div class="font-serif-display text-2xl font-medium mb-1" data-i18n="cred_2_title">外交警護・欧州精鋭部隊出身の指揮陣</div>
+          <div class="font-serif-display text-2xl font-medium mb-1" data-i18n="cred_2_title">外交警護・精鋭部隊出身の指揮陣</div>
           <p class="text-xs text-[#4E5B70] leading-relaxed" data-i18n="cred_2_desc">代表取締役・岡本健司およびエグゼクティブ・リード ジミー・パルミエリが統括。Spectrum Asiaの系譜に、元外交官警護責任者・欧州精鋭治安部隊出身者の知見を融合。</p>
         </div>
         <div>
@@ -546,7 +553,7 @@
           <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#C6A35B] mb-3" data-i18n="units_eyebrow">02 // 特別ユニット</div>
           <h2 class="font-serif-display text-3xl sm:text-5xl font-medium tracking-tight" data-i18n="units_title">専門作戦ユニット</h2>
         </div>
-        <p class="text-[#9BAAC2] max-w-md font-light italic font-serif-display text-lg" data-i18n="units_quote">「一切の誤差が許されない環境のために設計された保護体制。」</p>
+        <p class="text-[#9BAAC2] max-w-md font-light italic font-serif-display text-lg" data-i18n="units_quote">「一切の誤差が許されない環境のための保護体制。」</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch reveal">
@@ -629,7 +636,7 @@
           <div>
             <div class="font-mono-code text-[10px] tracking-[0.18em] uppercase text-[#C6A35B] mb-2" data-i18n="case_3_tag">CASE 03 · TSCM・企業調査</div>
             <h3 class="font-serif-display text-2xl font-medium text-[#F7F5F0] mb-2.5" data-i18n="case_3_title">役員会議室クリアランス</h3>
-            <p class="text-xs sm:text-sm text-[#B8C4D8] leading-relaxed" data-i18n="case_3_body">M&amp;A交渉前の東京役員会議室における電波・音響・光学の盗聴器掃討（TSCM）と、関係先の極秘デューデリジェンスを同時遂行。</p>
+            <p class="text-xs sm:text-sm text-[#B8C4D8] leading-relaxed" data-i18n="case_3_body">M&amp;A交渉前の東京役員会議室における電波・音響・光学の盗聴掃討（TSCM）と、関係先の極秘デューデリジェンスを遂行。</p>
           </div>
           <div class="pt-3 border-t border-[#C6A35B]/15 font-mono-code text-[11px] text-[#DFC386]" data-i18n="case_3_result">実績：48時間以内に安全確認と正式報告書を提出。</div>
         </article>
@@ -1059,14 +1066,14 @@
         cred_1_title: "東京都公安委員会認定 第30003865号",
         cred_1_desc: "警備業法（第19条）に基づく法定許認可を取得。直接指揮命令系統と監査対応可能なガバナンス体制で全任務を統括します。",
         cred_2_eyebrow: "指揮陣の系譜",
-        cred_2_title: "外交警護・欧州精鋭部隊出身の指揮陣",
+        cred_2_title: "外交警護・精鋭部隊出身の指揮陣",
         cred_2_desc: "代表取締役・岡本健司およびエグゼクティブ・リード ジミー・パルミエリが統括。Spectrum Asiaの系譜に、元外交官警護責任者・欧州精鋭治安部隊出身者の知見を融合。",
         cred_3_eyebrow: "ドクトリン",
         cred_3_title: "気配なき存在、揺るぎなき統制",
         cred_3_desc: "メゾンの接遇空間に自然に調和しながら、危機的局面では迷いなく決断・対応する保護態勢を貫きます。",
         units_eyebrow: "02 // 特別ユニット",
         units_title: "専門作戦ユニット",
-        units_quote: "「一切の誤差が許されない環境のために設計された保護体制。」",
+        units_quote: "「一切の誤差が許されない環境のための保護体制。」",
         unit_compliance_note: "法定許認可・直接指揮 · 英日仏対応",
         btn_add_unit: "ご相談に追加",
         btn_added_unit: "ご相談に追加済み",
@@ -1083,7 +1090,7 @@
         case_2_result: "実績：到着から出国まで一貫したプライバシーを確保。",
         case_3_tag: "CASE 03 · TSCM・企業調査",
         case_3_title: "役員会議室クリアランス",
-        case_3_body: "M&A交渉前の東京役員会議室における電波・音響・光学の盗聴器掃討（TSCM）と、関係先の極秘デューデリジェンスを同時遂行。",
+        case_3_body: "M&A交渉前の東京役員会議室における電波・音響・光学の盗聴掃討（TSCM）と、関係先の極秘デューデリジェンスを遂行。",
         case_3_result: "実績：48時間以内に安全確認と正式報告書を提出。",
         portal_eyebrow: "03 // デジタル指揮基盤",
         portal_title: "VRXポータル・エコシステム",
