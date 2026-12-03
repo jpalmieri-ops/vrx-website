@@ -53,7 +53,7 @@
   <noscript><style>#vrx-intro{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy-deep: #081224;
@@ -76,19 +76,64 @@
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
+    html, body {
+      overflow-x: clip;
+    }
+
     body {
       background-color: var(--ivory);
       color: var(--ink-dark);
-      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
     }
 
     .font-serif-display {
       font-family: 'Cormorant Garamond', 'Noto Serif JP', Georgia, serif;
     }
 
+    /* Homogenized UI label voice: crisp tabular sans instead of clashing monospace */
     .font-mono-code {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
     }
+
+    /* Japanese typography & phrase-aware line breaking */
+    html[lang="ja"] {
+      line-break: strict;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    html[lang="ja"] h1,
+    html[lang="ja"] h2,
+    html[lang="ja"] h3 {
+      word-break: auto-phrase;
+      text-wrap: balance;
+      line-height: 1.32;
+      letter-spacing: 0.02em;
+    }
+    html[lang="ja"] p,
+    html[lang="ja"] li {
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      font-feature-settings: "palt" 1;
+    }
+    html[lang="ja"] .font-mono-code,
+    html[lang="ja"] nav a,
+    html[lang="ja"] .btn-gold,
+    html[lang="ja"] .btn-outline-gold {
+      letter-spacing: 0.07em !important;
+    }
+
+    /* Clean horizontal scroll rail for mobile unit selector */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .btn-gold {
       background-color: var(--gold);
@@ -233,7 +278,8 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 2rem 2.5rem;
+      padding: 1.75rem 1.5rem;
+      max-width: 92vw;
       background: radial-gradient(ellipse at center, rgba(11, 22, 42, 0.96) 0%, rgba(11, 22, 42, 0.86) 56%, rgba(11, 22, 42, 0) 80%);
       transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -294,109 +340,107 @@
         <!-- INTRO_LOGO_SLOT -->
         <img src="assets/vrx-logo.png" alt="VRX Logo" class="w-12 h-12 object-contain relative z-10" />
       </div>
-      <div class="font-serif-display text-2xl sm:text-3xl tracking-[0.28em] uppercase text-[#F7F5F0] font-medium">
+      <div class="font-serif-display text-xl sm:text-3xl tracking-[0.16em] sm:tracking-[0.26em] uppercase text-[#F7F5F0] font-medium">
         Vector Risk Exclusive
       </div>
-      <div class="font-mono-code text-[10px] tracking-[0.28em] uppercase text-[#C6A35B] mt-2" data-i18n="hero_location">Toranomon, Minato-ku · Tokyo</div>
+      <div class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#C6A35B] mt-2" data-i18n="hero_location">Toranomon, Minato-ku · Tokyo</div>
       <div class="intro-bar-track">
         <div class="intro-bar-fill"></div>
       </div>
-      <button type="button" id="intro-skip-btn" class="mt-7 font-mono-code text-[10px] tracking-[0.24em] uppercase text-[#9BAAC2] hover:text-[#DFC386] transition-colors cursor-pointer" data-i18n="intro_skip">[ Enter Directly ]</button>
+      <button type="button" id="intro-skip-btn" class="mt-7 font-mono-code text-[11px] tracking-[0.2em] uppercase text-[#9BAAC2] hover:text-[#DFC386] transition-colors cursor-pointer py-2 px-3" data-i18n="intro_skip">[ Enter Directly ]</button>
     </div>
   </div>
 
   <div id="scroll-progress"></div>
 
   <!-- HEADER (Signature Navy & Gold — Priority EN / JP / FR) -->
-  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#081224]/[0.94] text-[#F7F5F0] border-b border-[#C6A35B]/25">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 shrink-0">
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#081224]/[0.95] text-[#F7F5F0] border-b border-[#C6A35B]/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
         <!-- LOGO_SLOT -->
-        <img src="assets/vrx-logo.png" alt="VRX Logo" class="h-10 w-auto object-contain shrink-0" />
-        <div class="leading-tight">
-          <div class="font-serif-display text-lg sm:text-xl tracking-[0.14em] font-semibold uppercase">VRX Exclusive</div>
-          <div class="font-mono-code text-[9px] tracking-[0.22em] uppercase text-[#9BAAC2]">Vector Risk Management</div>
+        <img src="assets/vrx-logo.png" alt="VRX Logo" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
+        <div class="leading-tight min-w-0">
+          <div class="font-serif-display text-base sm:text-xl tracking-[0.1em] sm:tracking-[0.14em] font-semibold uppercase whitespace-nowrap">VRX Exclusive</div>
+          <div class="hidden sm:block font-mono-code text-[9px] tracking-[0.18em] uppercase text-[#9BAAC2] whitespace-nowrap">Vector Risk Management</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[11px] tracking-[0.12em] xl:tracking-[0.14em] uppercase font-medium whitespace-nowrap">
+      <nav class="hidden xl:flex items-center gap-6 text-[11px] tracking-[0.12em] uppercase font-medium whitespace-nowrap">
         <a href="#heritage" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_heritage">Authority</a>
         <a href="#units" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_units">Special Units</a>
         <a href="#portal" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_platform">Platform</a>
         <a href="#sectors" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_sectors">Global Reach</a>
-        <a href="#protocol" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_protocol">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
         <!-- Strict EN / JP / FR priority order (dedicated routes) -->
-        <div class="flex items-center gap-2 font-mono-code text-[11px] tracking-widest" aria-label="Language">
-          <a href="./" class="lang-btn active pb-0.5" data-lang="en" aria-current="page">EN</a>
+        <div class="flex items-center gap-1 sm:gap-1.5 font-mono-code text-[11px] tracking-wider" aria-label="Language">
+          <a href="./" class="lang-btn active px-1 py-1" data-lang="en" aria-current="page">EN</a>
           <span class="opacity-30" aria-hidden="true">/</span>
-          <a href="jp/" class="lang-btn pb-0.5 opacity-75 hover:opacity-100 hover:text-[#DFC386] transition-colors" data-lang="jp">JP</a>
+          <a href="jp/" class="lang-btn px-1 py-1 opacity-75 hover:opacity-100 hover:text-[#DFC386] transition-colors" data-lang="jp">JP</a>
           <span class="opacity-30" aria-hidden="true">/</span>
-          <a href="fr/" class="lang-btn pb-0.5 opacity-75 hover:opacity-100 hover:text-[#DFC386] transition-colors" data-lang="fr">FR</a>
+          <a href="fr/" class="lang-btn px-1 py-1 opacity-75 hover:opacity-100 hover:text-[#DFC386] transition-colors" data-lang="fr">FR</a>
         </div>
 
-        <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-mono-code text-[11px] tracking-[0.12em] uppercase px-3 py-1.5 border border-[#C6A35B]/45 hover:border-[#C6A35B] hover:text-[#C6A35B] transition-colors whitespace-nowrap shrink-0">
+        <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-mono-code text-[11px] tracking-[0.1em] uppercase px-3 py-1.5 border border-[#C6A35B]/45 hover:border-[#C6A35B] hover:text-[#C6A35B] transition-colors whitespace-nowrap shrink-0">
           <i data-lucide="lock" class="w-3.5 h-3.5 text-[#C6A35B]"></i>
           <span data-i18n="nav_portal">Portal</span>
         </a>
 
-        <a href="#protocol" class="hidden md:inline-flex items-center btn-gold text-[11px] font-semibold tracking-[0.14em] uppercase px-4 py-2 whitespace-nowrap shrink-0" data-i18n="nav_inquire">Inquire</a>
+        <a href="#protocol" class="hidden md:inline-flex items-center btn-gold text-[11px] font-semibold tracking-[0.12em] uppercase px-3.5 py-2 whitespace-nowrap shrink-0" data-i18n="nav_inquire">Inquire</a>
 
-        <button type="button" id="mobile-menu-btn" class="lg:hidden p-1.5 border border-[#C6A35B]/35 cursor-pointer shrink-0" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button type="button" id="mobile-menu-btn" class="xl:hidden p-2 border border-[#C6A35B]/35 cursor-pointer shrink-0" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden px-6 pb-5 pt-2 border-t border-[#C6A35B]/20 bg-[#081224]">
-      <div class="flex flex-col gap-3.5 text-xs tracking-[0.16em] uppercase font-medium">
-        <a href="#heritage" class="mobile-link py-1 hover:text-[#C6A35B]" data-i18n="nav_heritage">Authority</a>
-        <a href="#units" class="mobile-link py-1 hover:text-[#C6A35B]" data-i18n="nav_units">Special Units</a>
-        <a href="#portal" class="mobile-link py-1 hover:text-[#C6A35B]" data-i18n="nav_platform">Platform</a>
-        <a href="#sectors" class="mobile-link py-1 hover:text-[#C6A35B]" data-i18n="nav_sectors">Global Reach</a>
-        <a href="#protocol" class="mobile-link py-1 hover:text-[#C6A35B]" data-i18n="nav_protocol">Contact</a>
-        <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="py-1 text-[#C6A35B] flex items-center gap-2">
-          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+    <div id="mobile-menu" class="hidden xl:hidden px-5 pb-6 pt-3 border-t border-[#C6A35B]/20 bg-[#081224]">
+      <div class="flex flex-col gap-1 text-xs tracking-[0.14em] uppercase font-medium">
+        <a href="#heritage" class="mobile-link py-3 border-b border-[#C6A35B]/10 hover:text-[#C6A35B]" data-i18n="nav_heritage">Authority</a>
+        <a href="#units" class="mobile-link py-3 border-b border-[#C6A35B]/10 hover:text-[#C6A35B]" data-i18n="nav_units">Special Units</a>
+        <a href="#portal" class="mobile-link py-3 border-b border-[#C6A35B]/10 hover:text-[#C6A35B]" data-i18n="nav_platform">Platform</a>
+        <a href="#sectors" class="mobile-link py-3 border-b border-[#C6A35B]/10 hover:text-[#C6A35B]" data-i18n="nav_sectors">Global Reach</a>
+        <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="py-3 text-[#C6A35B] flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4"></i>
           <span data-i18n="nav_portal">Portal</span>
         </a>
-        <a href="#protocol" class="mobile-link btn-gold inline-flex items-center justify-center text-[11px] font-semibold tracking-[0.16em] uppercase px-4 py-2.5 mt-1" data-i18n="nav_inquire">Inquire</a>
+        <a href="#protocol" class="mobile-link btn-gold inline-flex items-center justify-center text-xs font-semibold tracking-[0.14em] uppercase px-4 py-3 mt-2" data-i18n="nav_inquire">Inquire</a>
       </div>
     </div>
   </header>
 
   <!-- HERO (Signature Navy & Gold over Toranomon Convoy) -->
-  <section id="top" class="relative min-h-[92svh] flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-[#081224] text-[#F7F5F0]">
+  <section id="top" class="relative min-h-[92svh] flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-hidden bg-[#081224] text-[#F7F5F0]">
     <div class="absolute inset-0 z-0 overflow-hidden">
       <img id="hero-bg-img" src="assets/vrx-hero-toranomon.jpg" alt="VRX Toranomon Command Center, Tokyo" class="w-full h-full object-cover object-center scale-105 transition-transform duration-700" />
       <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(8, 18, 36, 0.90) 0%, rgba(8, 18, 36, 0.72) 52%, rgba(8, 18, 36, 0.42) 100%);"></div>
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto py-12">
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 my-auto py-8 sm:py-12">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-3 mb-6">
           <span class="w-8 h-px bg-[#C6A35B]"></span>
           <span class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#C6A35B]" data-i18n="hero_location">Toranomon, Minato-ku · Tokyo</span>
         </div>
 
-        <h1 class="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.05] tracking-tight mb-6" data-i18n="hero_title">The Architecture of Absolute Protection.</h1>
+        <h1 class="font-serif-display text-[2.15rem] sm:text-5xl lg:text-7xl font-medium leading-[1.12] sm:leading-[1.06] tracking-tight mb-5 sm:mb-6" data-i18n="hero_title">The Architecture of Absolute Protection.</h1>
 
         <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-9 font-light text-[#B8C4D8]" data-i18n="hero_subtitle">Uncompromising risk management, specialized tactical units, and precision security engineering for UHNWI families, premier luxury Maisons, and international executives — headquartered in Japan and deployable worldwide.</p>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#heritage" class="btn-gold inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] uppercase px-7 py-3.5">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+          <a href="#heritage" class="btn-gold inline-flex items-center justify-center gap-2.5 text-xs font-semibold tracking-[0.14em] uppercase px-6 sm:px-7 py-3.5">
             <span data-i18n="hero_cta_primary">Discover VRX</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
-          <a href="#protocol" class="btn-outline-gold inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] uppercase px-7 py-3.5">
+          <a href="#protocol" class="btn-outline-gold inline-flex items-center justify-center gap-2.5 text-xs font-semibold tracking-[0.14em] uppercase px-6 sm:px-7 py-3.5">
             <span data-i18n="hero_cta_secondary">Request a Consultation</span>
           </a>
         </div>
       </div>
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-6 border-t border-[#C6A35B]/25">
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 pt-5 sm:pt-6 border-t border-[#C6A35B]/25">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
         <div>
           <div class="font-mono-code text-[10px] tracking-[0.2em] uppercase text-[#C6A35B] mb-1" data-i18n="pillar_1_label">Global Reach</div>
@@ -419,8 +463,8 @@
   </section>
 
   <!-- SECTION 01: VISUAL IMMERSION & INSTITUTIONAL AUTHORITY (LVMH Warm Ivory — High-Impact Imagery FIRST!) -->
-  <section id="heritage" class="bg-[#F7F5F0] text-[#0A1628] py-20 sm:py-28">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+  <section id="heritage" class="bg-[#F7F5F0] text-[#0A1628] py-14 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <!-- Editorial Lead-In -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 reveal">
         <div class="lg:col-span-7">
@@ -447,9 +491,9 @@
               <p class="text-xs sm:text-sm text-[#4E5B70] leading-relaxed mb-5" data-i18n="fig1_desc">Bespoke, low-visibility protection details for UHNWI families, international executives, and visiting dignitaries across Japan — calibrated to absolute discretion.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_1">UHNWI &amp; VIP</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_2">Bespoke Details</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_3">EN · JP · FR</span>
+              <span class="font-mono-code text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_1">UHNWI &amp; VIP</span>
+              <span class="font-mono-code text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_2">Bespoke Details</span>
+              <span class="font-mono-code text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_3">EN · JP · FR</span>
             </div>
           </figcaption>
         </figure>
@@ -466,9 +510,9 @@
               <p class="text-xs sm:text-sm text-[#4E5B70] leading-relaxed mb-5" data-i18n="fig2_desc">Place Vendôme hospitality standards applied across Ginza, Omotesando, Osaka, and Kyoto — seamless protection for flagship boutiques, private salons, and VIP exhibitions.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_1">High-Jewelry Salons</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_2">Flagship Retail</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_3">Gaisho &amp; VIP Galas</span>
+              <span class="font-mono-code text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_1">High-Jewelry Salons</span>
+              <span class="font-mono-code text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_2">Flagship Retail</span>
+              <span class="font-mono-code text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_3">Gaisho &amp; VIP Galas</span>
             </div>
           </figcaption>
         </figure>
@@ -496,8 +540,8 @@
   </section>
 
   <!-- SECTION 02: SPECIAL UNITS TACTICAL CONSOLE (Signature Navy & Gold) -->
-  <section id="units" class="bg-[#081224] text-[#F4F1EA] py-20 sm:py-28 border-t border-b border-[#C6A35B]/25">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+  <section id="units" class="bg-[#081224] text-[#F4F1EA] py-14 sm:py-24 border-t border-b border-[#C6A35B]/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
         <div>
           <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#C6A35B] mb-3" data-i18n="units_eyebrow">02 // Special Units</div>
@@ -507,9 +551,9 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch reveal">
-        <div class="lg:col-span-4 flex flex-col gap-2" id="unit-selector-list" role="tablist" aria-label="Special Units"></div>
+        <div class="lg:col-span-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 snap-x snap-mandatory no-scrollbar" id="unit-selector-list" role="tablist" aria-label="Special Units"></div>
 
-        <div class="lg:col-span-8 bg-[#0F203D] border border-[#C6A35B]/30 p-6 sm:p-8 flex flex-col justify-between">
+        <div class="lg:col-span-8 bg-[#0F203D] border border-[#C6A35B]/30 p-5 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-[#C6A35B]/25">
               <div class="flex items-center gap-3">
@@ -540,7 +584,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#C6A35B]/25">
             <div class="font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#9BAAC2]" data-i18n="unit_compliance_note">Article 19 Compliant · EN / JP / FR Command</div>
-            <button type="button" id="toggle-unit-in-dossier-btn" class="btn-gold inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase px-5 py-2.5 cursor-pointer">
+            <button type="button" id="toggle-unit-in-dossier-btn" class="btn-gold inline-flex items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase px-5 py-3 sm:py-2.5 w-full sm:w-auto cursor-pointer">
               <span id="toggle-unit-btn-icon" class="inline-flex"><i data-lucide="plus" class="w-4 h-4"></i></span>
               <span id="toggle-unit-btn-text">Include in Inquiry</span>
             </button>
@@ -551,8 +595,8 @@
   </section>
 
   <!-- SECTION 03: VRX PORTAL ECOSYSTEM (Interactive 3-Function App Showcase — LVMH Ivory + Navy Screen) -->
-  <section id="portal" class="bg-[#F7F5F0] text-[#0A1628] py-20 sm:py-28">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal">
+  <section id="portal" class="bg-[#F7F5F0] text-[#0A1628] py-14 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 reveal">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div>
           <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#A3803C] mb-3" data-i18n="portal_eyebrow">03 // Digital Infrastructure</div>
@@ -566,10 +610,10 @@
         <div class="lg:col-span-5 flex flex-col gap-3" id="portal-module-tabs" role="tablist" aria-label="VRX Portal Modules"></div>
 
         <!-- Live Interactive Portal Preview Window (Navy & Gold UI) -->
-        <div class="lg:col-span-7 bg-[#081224] text-[#F4F1EA] border border-[#C6A35B]/45 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+        <div class="lg:col-span-7 bg-[#081224] text-[#F4F1EA] border border-[#C6A35B]/45 p-5 sm:p-8 flex flex-col justify-between shadow-xl">
           <div>
             <!-- Mockup Window Bar -->
-            <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#C6A35B]/25">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#C6A35B]/25">
               <div class="flex items-center gap-2 font-mono-code text-[10px] tracking-[0.2em] uppercase text-[#C6A35B]">
                 <span class="w-2 h-2 rounded-full bg-[#C6A35B]"></span>
                 <span id="portal-screen-code">VRX PORTAL // MODULE 01</span>
@@ -631,8 +675,8 @@
   </section>
 
   <!-- SECTION 05: CONFIDENTIAL PROTOCOL CONFIGURATOR (Ivory Form + Signature Navy/Gold Dossier) -->
-  <section id="protocol" class="bg-[#FAF8F4] text-[#0A1628] py-20 sm:py-28 border-t border-[#E5E0D5]">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal">
+  <section id="protocol" class="bg-[#FAF8F4] text-[#0A1628] py-14 sm:py-24 border-t border-[#E5E0D5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 reveal">
       <div class="mb-12">
         <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#A3803C] mb-3" data-i18n="proto_eyebrow">05 // Private Consultation</div>
         <h2 class="font-serif-display text-3xl sm:text-5xl font-medium mb-3" data-i18n="proto_title">Request a Private Consultation</h2>
@@ -640,7 +684,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <form id="mandate-form" class="lg:col-span-7 bg-white border border-[#E5E0D5] p-6 sm:p-8 space-y-6 shadow-sm">
+        <form id="mandate-form" class="lg:col-span-7 bg-white border border-[#E5E0D5] p-5 sm:p-8 space-y-6 shadow-sm">
           <input type="text" id="form-honey" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
           <div>
@@ -655,19 +699,19 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="input-principal" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_entity_label">Name or Organization</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
-              <input id="input-principal" name="entity" type="text" required placeholder="Maison / Family Office / Executive" class="vrx-input w-full px-3.5 py-2.5 text-sm" />
+              <label for="input-principal" class="block font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_entity_label">Name or Organization</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
+              <input id="input-principal" name="entity" type="text" required placeholder="Maison / Family Office / Executive" class="vrx-input w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm" />
             </div>
             <div>
-              <label for="input-email" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_email_label">Business Email</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
-              <input id="input-email" name="email" type="email" required placeholder="office@maison.com" class="vrx-input w-full px-3.5 py-2.5 text-sm" />
+              <label for="input-email" class="block font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_email_label">Business Email</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
+              <input id="input-email" name="email" type="email" required placeholder="office@maison.com" class="vrx-input w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="input-city" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5" data-i18n="form_city_label">Primary Location</label>
-              <select id="input-city" name="city" class="vrx-input w-full px-3.5 py-2.5 text-sm">
+              <select id="input-city" name="city" class="vrx-input w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm">
                 <option value="japan" data-i18n="opt_japan">Japan — Nationwide (Tokyo HQ)</option>
                 <option value="asia" data-i18n="opt_asia">Asia-Pacific — Regional</option>
                 <option value="worldwide" data-i18n="opt_worldwide">Worldwide — International</option>
@@ -675,7 +719,7 @@
             </div>
             <div>
               <label for="input-timeline" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5" data-i18n="form_urgency_label">Expected Timeframe</label>
-              <select id="input-timeline" name="timeline" class="vrx-input w-full px-3.5 py-2.5 text-sm">
+              <select id="input-timeline" name="timeline" class="vrx-input w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm">
                 <option value="immediate" data-i18n="urg_imm">Immediate (&lt; 48h)</option>
                 <option value="planned" selected data-i18n="urg_plan">Planned (2–4 weeks)</option>
                 <option value="retainer" data-i18n="urg_ret">Annual Retainer</option>
@@ -684,20 +728,20 @@
           </div>
 
           <div>
-            <label for="input-scope" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_scope_label">Project Details &amp; Requirements</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
-            <textarea id="input-scope" name="scope" rows="3" required placeholder="Dates, locations, number of guests or sites, and any specific expectations..." class="vrx-input w-full px-3.5 py-2.5 text-sm"></textarea>
+            <label for="input-scope" class="block font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_scope_label">Project Details &amp; Requirements</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
+            <textarea id="input-scope" name="scope" rows="3" required placeholder="Dates, locations, number of guests or sites, and any specific expectations..." class="vrx-input w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm"></textarea>
           </div>
 
           <div id="form-error-banner" role="alert" aria-live="polite" class="hidden p-3.5 border border-red-300 bg-red-50 text-red-900 text-xs leading-relaxed"></div>
 
-          <button type="submit" id="submit-btn" class="btn-gold w-full py-3.5 text-xs font-semibold tracking-[0.2em] uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer">
+          <button type="submit" id="submit-btn" class="btn-gold w-full py-4 sm:py-3.5 text-xs font-semibold tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
             <span id="submit-btn-label" data-i18n="form_submit">Send Consultation Request</span>
           </button>
 
-          <p class="text-[11px] text-[#4E5B70] leading-relaxed pt-1 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs text-[#4E5B70] leading-relaxed pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span data-i18n="form_nda_note">Strict confidentiality guaranteed (NDA available upon request).</span>
-            <span><span data-i18n="form_direct_label">Direct desk:</span> <a href="mailto:jpalmieri@vector-risk-sec.com" class="font-mono-code text-[#8A6A28] hover:underline">jpalmieri@vector-risk-sec.com</a></span>
+            <span class="shrink-0"><span data-i18n="form_direct_label">Direct desk:</span> <a href="mailto:jpalmieri@vector-risk-sec.com" class="font-mono-code text-[#8A6A28] hover:underline break-all">jpalmieri@vector-risk-sec.com</a></span>
           </p>
         </form>
 
@@ -759,14 +803,14 @@
 
   <!-- FOOTER (Signature Navy & Gold) -->
   <footer class="bg-[#071020] text-[#F4F1EA] border-t border-[#C6A35B]/30 py-12">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="flex items-center gap-4">
         <!-- FOOTER_LOGO_SLOT -->
         <img src="assets/vrx-logo.png" alt="VRX Logo" class="h-10 w-auto object-contain shrink-0" />
         <div>
           <div class="font-serif-display text-xl tracking-[0.16em] uppercase text-[#F7F5F0]">VRX · Vector Risk Exclusive</div>
           <div class="font-mono-code text-[11px] text-[#9BAAC2] mt-0.5">Vector Risk Management K.K. (VRX Division) — Toranomon, Minato-ku, Tokyo.</div>
-          <button type="button" id="replay-intro-btn" class="mt-2 inline-flex items-center gap-1.5 font-mono-code text-[10px] tracking-[0.18em] uppercase text-[#C6A35B]/85 hover:text-[#DFC386] transition-colors cursor-pointer"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="replay_opening">Replay Opening</span></button>
+          <button type="button" id="replay-intro-btn" class="mt-2 inline-flex items-center gap-1.5 font-mono-code text-[10px] tracking-[0.14em] uppercase text-[#C6A35B]/85 hover:text-[#DFC386] transition-colors cursor-pointer py-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="replay_opening">Replay Opening</span></button>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-6 font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#9BAAC2]">
@@ -1774,7 +1818,7 @@
         btn.type = "button";
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.className = `portal-tab text-left p-5 border border-[#E5E0D5] cursor-pointer ${active ? "active" : "bg-[#FAF8F4] hover:bg-white"}`;
+        btn.className = `portal-tab text-left p-4 sm:p-5 border border-[#E5E0D5] cursor-pointer ${active ? "active" : "bg-[#FAF8F4] hover:bg-white"}`;
         btn.innerHTML = `
           <div class="flex items-center justify-between gap-3 mb-2">
             <span class="font-mono-code text-[11px] tracking-[0.2em] text-[#A3803C]">MODULE ${mod.num}</span>
@@ -1833,14 +1877,14 @@
         btn.type = "button";
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", isActive ? "true" : "false");
-        btn.className = `unit-tab bg-[#0F203D] border border-[#C6A35B]/25 text-left px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? "active" : "opacity-85 hover:opacity-100"}`;
+        btn.className = `unit-tab shrink-0 w-[220px] sm:w-[240px] lg:w-full snap-start bg-[#0F203D] border border-[#C6A35B]/25 text-left px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer ${isActive ? "active" : "opacity-85 hover:opacity-100"}`;
         btn.innerHTML = `
           <div class="min-w-0">
             <div class="flex items-center gap-2 mb-0.5">
-              <span class="font-mono-code text-[10px] tracking-[0.18em] text-[#C6A35B]">${u.code}</span>
+              <span class="font-mono-code text-[10px] tracking-[0.16em] text-[#C6A35B]">${u.code}</span>
               ${isInMandate ? '<span class="w-1.5 h-1.5 rounded-full bg-[#C6A35B]"></span>' : ""}
             </div>
-            <div class="font-serif-display text-lg sm:text-xl font-medium truncate text-[#F4F1EA]">${localized.title}</div>
+            <div class="font-serif-display text-base sm:text-lg lg:text-xl font-medium leading-snug text-[#F4F1EA]">${localized.title}</div>
           </div>
           <i data-lucide="${u.icon}" class="w-4 h-4 shrink-0 ${isActive ? "text-[#C6A35B]" : "text-[#9BAAC2]"}"></i>
         `;
@@ -1884,8 +1928,8 @@
       }
       document.getElementById("toggle-unit-btn-text").textContent = isSelected ? t("btn_added_unit") : t("btn_add_unit");
       toggleBtn.className = isSelected
-        ? "btn-outline-gold inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase px-5 py-2.5 cursor-pointer"
-        : "btn-gold inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase px-5 py-2.5 cursor-pointer";
+        ? "btn-outline-gold inline-flex items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase px-5 py-3 sm:py-2.5 w-full sm:w-auto cursor-pointer"
+        : "btn-gold inline-flex items-center justify-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase px-5 py-3 sm:py-2.5 w-full sm:w-auto cursor-pointer";
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1899,7 +1943,7 @@
         b.type = "button";
         b.setAttribute("role", "tab");
         b.setAttribute("aria-selected", isActive ? "true" : "false");
-        b.className = `font-mono-code text-[11px] tracking-[0.16em] uppercase px-4 py-2 border transition-all cursor-pointer ${
+        b.className = `font-mono-code text-[11px] tracking-[0.14em] uppercase px-3.5 py-2.5 sm:px-4 sm:py-2 border transition-all cursor-pointer ${
           isActive
             ? "bg-[#0A1628] text-[#F7F5F0] border-[#C6A35B]"
             : "bg-white text-[#0A1628] border-[#E5E0D5] hover:border-[#C6A35B]"
@@ -1948,7 +1992,7 @@
         const selected = state.selectedUnits.has(u.id);
         const b = document.createElement("button");
         b.type = "button";
-        b.className = `unit-chip font-mono-code text-[11px] tracking-[0.08em] px-3 py-1.5 cursor-pointer ${selected ? "selected" : ""}`;
+        b.className = `unit-chip font-mono-code text-xs sm:text-[11px] tracking-[0.06em] px-3 py-2 sm:py-1.5 cursor-pointer ${selected ? "selected" : ""}`;
         b.textContent = `${selected ? "✓ " : "+ "}${u[state.lang].title}`;
         b.addEventListener("click", () => {
           if (state.selectedUnits.has(u.id)) {
@@ -2048,12 +2092,12 @@
             ctx.fillStyle = "#C6A35B";
             ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = "#9BAAC2";
-            ctx.font = "500 9px 'JetBrains Mono', monospace";
+            ctx.font = "500 9px 'Inter', 'Noto Sans JP', sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(p.label, p.x, p.y < cy ? p.y - 10 : p.y + 16);
           });
           ctx.fillStyle = "#DFC386";
-          ctx.font = "500 10px 'JetBrains Mono', monospace";
+          ctx.font = "500 10px 'Inter', 'Noto Sans JP', sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("SECURITY ARCHITECTURE", cx, cy + 4);
         } else if (unit === "luxury-jewelry") {
@@ -2105,13 +2149,13 @@
             ctx.lineWidth = 1.4;
             ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.fillStyle = "#9BAAC2";
-            ctx.font = "500 8.5px 'JetBrains Mono', monospace";
+            ctx.font = "500 8.5px 'Inter', 'Noto Sans JP', sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(lbl, px, py - 9);
           });
 
           ctx.fillStyle = "#DFC386";
-          ctx.font = "500 9px 'JetBrains Mono', monospace";
+          ctx.font = "500 9px 'Inter', 'Noto Sans JP', sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("MAISON", cx, cy + 3);
         } else if (unit === "safe-transport") {
@@ -2156,7 +2200,7 @@
             ctx.fillRect(v.x - vw / 2, cy - vh / 2, vw, vh);
             ctx.strokeRect(v.x - vw / 2, cy - vh / 2, vw, vh);
             ctx.fillStyle = v.primary ? "#DFC386" : "#9BAAC2";
-            ctx.font = "500 9px 'JetBrains Mono', monospace";
+            ctx.font = "500 9px 'Inter', 'Noto Sans JP', sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(v.label, v.x, cy - 22 - (v.primary ? 8 : 0));
           });
@@ -2188,14 +2232,14 @@
           pts.forEach((p) => {
             ctx.fillStyle = "#193058"; ctx.strokeStyle = "#DFC386"; ctx.lineWidth = 1.4;
             ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = "#9BAAC2"; ctx.font = "500 8px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+            ctx.fillStyle = "#9BAAC2"; ctx.font = "500 8px 'Inter', 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
             ctx.fillText(p.label, p.x, p.y - 9);
           });
 
           const pulse = 1 + Math.sin(elapsed * 2.2) * 0.1;
           ctx.fillStyle = "#C6A35B";
           ctx.beginPath(); ctx.arc(cx, cy, 7 * pulse, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#DFC386"; ctx.font = "500 9px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+          ctx.fillStyle = "#DFC386"; ctx.font = "500 9px 'Inter', 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
           ctx.fillText("PRINCIPAL", cx, cy + 21);
         } else if (unit === "tscm") {
           const midY = h * 0.62;
@@ -2244,7 +2288,7 @@
           ctx.fillRect(cx - 38, cy - 16, 76, 32);
           ctx.strokeRect(cx - 38, cy - 16, 76, 32);
           ctx.fillStyle = "#DFC386";
-          ctx.font = "500 9px 'JetBrains Mono', monospace";
+          ctx.font = "500 9px 'Inter', 'Noto Sans JP', sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("LOCAL NVR", cx, cy + 3);
         } else if (unit === "counter-surveillance") {
@@ -2300,7 +2344,7 @@
           nodes.forEach((n) => {
             ctx.fillStyle = "#0F203D"; ctx.strokeStyle = "#C6A35B"; ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = "#9BAAC2"; ctx.font = "500 9px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+            ctx.fillStyle = "#9BAAC2"; ctx.font = "500 9px 'Inter', 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
             ctx.fillText(n.label, n.x, n.y - n.r - 6);
           });
         }
@@ -2351,7 +2395,6 @@
     }
 
     function init() {
-      // Persist language preference for legal/privacy/compliance subpages
       try { localStorage.setItem("vrx_lang_v2", state.lang); } catch (e) {}
       document.querySelectorAll(".lang-btn[data-lang]").forEach((link) => {
         link.addEventListener("click", () => {
@@ -2373,7 +2416,6 @@
         });
       });
 
-      // Wire Opening Curtain Controls ONCE
       const skipIntroBtn = document.getElementById("intro-skip-btn");
       if (skipIntroBtn) skipIntroBtn.addEventListener("click", openIntroCurtain);
       const replayBtn = document.getElementById("replay-intro-btn");
