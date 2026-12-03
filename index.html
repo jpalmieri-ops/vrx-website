@@ -5,13 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VRX | Vector Risk Exclusive — Toranomon, Tokyo</title>
   <meta name="description" content="Vector Risk Exclusive (VRX), a division of Vector Risk Management K.K. — Security Consulting, Executive Protection, Safe Transport, TSCM, Technical Security, Counter Surveillance, Cyber Security, and Investigations. Japan-based, globally deployable." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vector-risk-exclusive.com/" />
+  <link rel="alternate" hreflang="en" href="https://vector-risk-exclusive.com/" />
+  <link rel="alternate" hreflang="ja" href="https://vector-risk-exclusive.com/jp/" />
+  <link rel="alternate" hreflang="fr" href="https://vector-risk-exclusive.com/fr/" />
+  <link rel="alternate" hreflang="x-default" href="https://vector-risk-exclusive.com/" />
   <meta property="og:title" content="VRX | Vector Risk Exclusive — Toranomon, Tokyo" />
   <meta property="og:description" content="The Architecture of Absolute Protection. Japan-based, globally deployable specialized security units." />
+  <meta property="og:url" content="https://vector-risk-exclusive.com/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="fr_FR" />
   <meta property="og:image" content="https://vector-risk-exclusive.com/assets/vrx-sector-tokyo.jpg" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VRX | Vector Risk Exclusive — Toranomon, Tokyo" />
+  <meta name="twitter:description" content="The Architecture of Absolute Protection. Japan-based, globally deployable specialized security units." />
+  <meta name="twitter:image" content="https://vector-risk-exclusive.com/assets/vrx-sector-tokyo.jpg" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Vector Risk Management K.K.",
+    "alternateName": "VRX | Vector Risk Exclusive",
+    "url": "https://vector-risk-exclusive.com/",
+    "logo": "https://vector-risk-exclusive.com/assets/vrx-logo.png",
+    "email": "jpalmieri@vector-risk-sec.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Toranomon, Minato-ku",
+      "addressRegion": "Tokyo",
+      "addressCountry": "JP"
+    },
+    "areaServed": ["JP", "Asia-Pacific", "Worldwide"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "jpalmieri@vector-risk-sec.com",
+      "contactType": "customer service",
+      "availableLanguage": ["en", "ja", "fr"]
+    }
+  }
+  </script>
+  <noscript><style>#vrx-intro{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -194,7 +233,8 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 0 1.5rem;
+      padding: 2rem 2.5rem;
+      background: radial-gradient(ellipse at center, rgba(11, 22, 42, 0.96) 0%, rgba(11, 22, 42, 0.86) 56%, rgba(11, 22, 42, 0) 80%);
       transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #vrx-intro.opening .intro-center {
@@ -240,12 +280,13 @@
     }
     @media (prefers-reduced-motion: reduce) {
       #vrx-intro { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-[#C6A35B]/30">
   <!-- CLASSY ARCHITECTURAL VAULT OPENING CURTAIN -->
-  <div id="vrx-intro" role="dialog" aria-label="VRX Exclusive Opening">
+  <div id="vrx-intro" role="dialog" aria-modal="true" aria-label="VRX Exclusive Opening">
     <div class="intro-door intro-door-left"></div>
     <div class="intro-door intro-door-right"></div>
     <div class="intro-center">
@@ -256,22 +297,18 @@
       <div class="font-serif-display text-2xl sm:text-3xl tracking-[0.28em] uppercase text-[#F7F5F0] font-medium">
         Vector Risk Exclusive
       </div>
-      <div class="font-mono-code text-[10px] tracking-[0.28em] uppercase text-[#C6A35B] mt-2">
-        Toranomon · Minato-ku · Tokyo
-      </div>
+      <div class="font-mono-code text-[10px] tracking-[0.28em] uppercase text-[#C6A35B] mt-2" data-i18n="hero_location">Toranomon, Minato-ku · Tokyo</div>
       <div class="intro-bar-track">
         <div class="intro-bar-fill"></div>
       </div>
-      <button type="button" id="intro-skip-btn" class="mt-7 font-mono-code text-[10px] tracking-[0.24em] uppercase text-[#9BAAC2] hover:text-[#DFC386] transition-colors cursor-pointer">
-        [ Enter Directly ]
-      </button>
+      <button type="button" id="intro-skip-btn" class="mt-7 font-mono-code text-[10px] tracking-[0.24em] uppercase text-[#9BAAC2] hover:text-[#DFC386] transition-colors cursor-pointer" data-i18n="intro_skip">[ Enter Directly ]</button>
     </div>
   </div>
 
   <div id="scroll-progress"></div>
 
   <!-- HEADER (Signature Navy & Gold — Priority EN / JP / FR) -->
-  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#081224]/92 text-[#F7F5F0] border-b border-[#C6A35B]/25">
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#081224]/[0.94] text-[#F7F5F0] border-b border-[#C6A35B]/25">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 shrink-0">
         <!-- LOGO_SLOT -->
@@ -282,7 +319,7 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[11px] tracking-[0.14em] uppercase font-medium whitespace-nowrap">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[11px] tracking-[0.12em] xl:tracking-[0.14em] uppercase font-medium whitespace-nowrap">
         <a href="#heritage" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_heritage">Authority</a>
         <a href="#units" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_units">Special Units</a>
         <a href="#portal" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_platform">Platform</a>
@@ -290,26 +327,24 @@
         <a href="#protocol" class="hover:text-[#C6A35B] transition-colors" data-i18n="nav_protocol">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-3 sm:gap-5">
-        <!-- Strict EN / JP / FR priority order -->
-        <div class="flex items-center gap-2 font-mono-code text-[11px] tracking-widest">
-          <button type="button" class="lang-btn active pb-0.5 cursor-pointer" data-lang="en">EN</button>
-          <span class="opacity-30">/</span>
-          <button type="button" class="lang-btn pb-0.5 cursor-pointer opacity-75 hover:opacity-100" data-lang="jp">JP</button>
-          <span class="opacity-30">/</span>
-          <button type="button" class="lang-btn pb-0.5 cursor-pointer opacity-75 hover:opacity-100" data-lang="fr">FR</button>
+      <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <!-- Strict EN / JP / FR priority order (dedicated routes) -->
+        <div class="flex items-center gap-2 font-mono-code text-[11px] tracking-widest" aria-label="Language">
+          <a href="./" class="lang-btn active pb-0.5" data-lang="en" aria-current="page">EN</a>
+          <span class="opacity-30" aria-hidden="true">/</span>
+          <a href="jp/" class="lang-btn pb-0.5 opacity-75 hover:opacity-100 hover:text-[#DFC386] transition-colors" data-lang="jp">JP</a>
+          <span class="opacity-30" aria-hidden="true">/</span>
+          <a href="fr/" class="lang-btn pb-0.5 opacity-75 hover:opacity-100 hover:text-[#DFC386] transition-colors" data-lang="fr">FR</a>
         </div>
 
-        <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-mono-code text-[11px] tracking-[0.14em] uppercase px-3 py-1.5 border border-[#C6A35B]/45 hover:border-[#C6A35B] hover:text-[#C6A35B] transition-colors">
+        <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 font-mono-code text-[11px] tracking-[0.12em] uppercase px-3 py-1.5 border border-[#C6A35B]/45 hover:border-[#C6A35B] hover:text-[#C6A35B] transition-colors whitespace-nowrap shrink-0">
           <i data-lucide="lock" class="w-3.5 h-3.5 text-[#C6A35B]"></i>
           <span data-i18n="nav_portal">Portal</span>
         </a>
 
-        <a href="#protocol" class="hidden md:inline-flex items-center btn-gold text-[11px] font-semibold tracking-[0.16em] uppercase px-4 py-2" data-i18n="nav_inquire">
-          Inquire
-        </a>
+        <a href="#protocol" class="hidden md:inline-flex items-center btn-gold text-[11px] font-semibold tracking-[0.14em] uppercase px-4 py-2 whitespace-nowrap shrink-0" data-i18n="nav_inquire">Inquire</a>
 
-        <button type="button" id="mobile-menu-btn" class="lg:hidden p-1.5 border border-[#C6A35B]/35 cursor-pointer" aria-label="Menu">
+        <button type="button" id="mobile-menu-btn" class="lg:hidden p-1.5 border border-[#C6A35B]/35 cursor-pointer shrink-0" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -324,14 +359,15 @@
         <a href="#protocol" class="mobile-link py-1 hover:text-[#C6A35B]" data-i18n="nav_protocol">Contact</a>
         <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="py-1 text-[#C6A35B] flex items-center gap-2">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-          <span data-i18n="nav_portal">Secure Portal</span>
+          <span data-i18n="nav_portal">Portal</span>
         </a>
+        <a href="#protocol" class="mobile-link btn-gold inline-flex items-center justify-center text-[11px] font-semibold tracking-[0.16em] uppercase px-4 py-2.5 mt-1" data-i18n="nav_inquire">Inquire</a>
       </div>
     </div>
   </header>
 
   <!-- HERO (Signature Navy & Gold over Toranomon Convoy) -->
-  <section id="top" class="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-[#081224] text-[#F7F5F0]">
+  <section id="top" class="relative min-h-[92svh] flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-[#081224] text-[#F7F5F0]">
     <div class="absolute inset-0 z-0 overflow-hidden">
       <img id="hero-bg-img" src="assets/vrx-hero-toranomon.jpg" alt="VRX Toranomon Command Center, Tokyo" class="w-full h-full object-cover object-center scale-105 transition-transform duration-700" />
       <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(8, 18, 36, 0.90) 0%, rgba(8, 18, 36, 0.72) 52%, rgba(8, 18, 36, 0.42) 100%);"></div>
@@ -344,13 +380,9 @@
           <span class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#C6A35B]" data-i18n="hero_location">Toranomon, Minato-ku · Tokyo</span>
         </div>
 
-        <h1 class="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.05] tracking-tight mb-6" data-i18n="hero_title">
-          The Architecture of Absolute Protection.
-        </h1>
+        <h1 class="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.05] tracking-tight mb-6" data-i18n="hero_title">The Architecture of Absolute Protection.</h1>
 
-        <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-9 font-light text-[#B8C4D8]" data-i18n="hero_subtitle">
-          Uncompromising risk management, specialized tactical units, and precision security engineering for UHNWI families, premier luxury Maisons, and international executives — headquartered in Japan and deployable worldwide.
-        </p>
+        <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-9 font-light text-[#B8C4D8]" data-i18n="hero_subtitle">Uncompromising risk management, specialized tactical units, and precision security engineering for UHNWI families, premier luxury Maisons, and international executives — headquartered in Japan and deployable worldwide.</p>
 
         <div class="flex flex-wrap items-center gap-4">
           <a href="#heritage" class="btn-gold inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] uppercase px-7 py-3.5">
@@ -393,15 +425,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 reveal">
         <div class="lg:col-span-7">
           <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#A3803C] mb-3" data-i18n="heritage_eyebrow">01 // Institutional Authority &amp; Savoir-Faire</div>
-          <h2 class="font-serif-display text-3xl sm:text-5xl font-medium leading-[1.08]" data-i18n="heritage_title">
-            Institutional Rigor, French Flair.
-          </h2>
+          <h2 class="font-serif-display text-3xl sm:text-5xl font-medium leading-[1.08]" data-i18n="heritage_title">Institutional Rigor, French Flair.</h2>
         </div>
         <div class="lg:col-span-5">
           <div class="french-rule w-20 mb-4"></div>
-          <p class="text-[#4E5B70] text-sm sm:text-base leading-relaxed" data-i18n="heritage_lead">
-            Headquartered in Toranomon, Minato-ku — steps from Japan's National Police Agency and Ministry of Defense — VRX is the exclusive division of Vector Risk Management K.K. (institutional heritage: Spectrum Asia), blending the discreet elegance of Parisian luxury Maisons with special-unit operational discipline across Japan and worldwide.
-          </p>
+          <p class="text-[#4E5B70] text-sm sm:text-base leading-relaxed" data-i18n="heritage_lead">Headquartered in Toranomon, Minato-ku — steps from Japan's National Police Agency and Ministry of Defense — VRX is the exclusive division of Vector Risk Management K.K., blending the discreet elegance of Parisian luxury Maisons with special-unit operational discipline.</p>
         </div>
       </div>
 
@@ -419,9 +447,9 @@
               <p class="text-xs sm:text-sm text-[#4E5B70] leading-relaxed mb-5" data-i18n="fig1_desc">Bespoke, low-visibility protection details for UHNWI families, international executives, and visiting dignitaries across Japan — calibrated to absolute discretion.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]">UHNWI &amp; VIP</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]">Bespoke Details</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]">EN · JP · FR</span>
+              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_1">UHNWI &amp; VIP</span>
+              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_2">Bespoke Details</span>
+              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_cp_3">EN · JP · FR</span>
             </div>
           </figcaption>
         </figure>
@@ -438,9 +466,9 @@
               <p class="text-xs sm:text-sm text-[#4E5B70] leading-relaxed mb-5" data-i18n="fig2_desc">Place Vendôme hospitality standards applied across Ginza, Omotesando, Osaka, and Kyoto — seamless protection for flagship boutiques, private salons, and VIP exhibitions.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]">High-Jewelry Salons</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]">Flagship Boutiques</span>
-              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]">Gaisho &amp; Galas</span>
+              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_1">High-Jewelry Salons</span>
+              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_2">Flagship Retail</span>
+              <span class="font-mono-code text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 border border-[#C6A35B]/45 text-[#8A6A28] bg-[#FAF8F4]" data-i18n="tag_hj_3">Gaisho &amp; VIP Galas</span>
             </div>
           </figcaption>
         </figure>
@@ -451,7 +479,7 @@
         <div>
           <div class="font-mono-code text-[10px] tracking-[0.2em] uppercase text-[#A3803C] mb-1.5" data-i18n="cred_1_eyebrow">HERITAGE</div>
           <div class="font-serif-display text-2xl font-medium mb-1" data-i18n="cred_1_title">Vector Risk Management K.K.</div>
-          <p class="text-xs text-[#4E5B70] leading-relaxed" data-i18n="cred_1_desc">VRX is the exclusive division of Vector Risk Management K.K., whose institutional heritage traces back to Spectrum Asia. Launched in April 2026 to serve Japan's premier luxury Maisons and global principals.</p>
+          <p class="text-xs text-[#4E5B70] leading-relaxed" data-i18n="cred_1_desc">VRX is the exclusive division of Vector Risk Management K.K., whose institutional heritage traces back to Spectrum Asia. Launched in April 2026 to serve the most demanding principals.</p>
         </div>
         <div>
           <div class="font-mono-code text-[10px] tracking-[0.2em] uppercase text-[#A3803C] mb-1.5" data-i18n="cred_2_eyebrow">STATUTORY RIGOR</div>
@@ -473,13 +501,9 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
         <div>
           <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#C6A35B] mb-3" data-i18n="units_eyebrow">02 // Special Units</div>
-          <h2 class="font-serif-display text-3xl sm:text-5xl font-medium tracking-tight" data-i18n="units_title">
-            Specialized Mandates &amp; Elite Units
-          </h2>
+          <h2 class="font-serif-display text-3xl sm:text-5xl font-medium tracking-tight" data-i18n="units_title">Specialized Mandates &amp; Elite Units</h2>
         </div>
-        <p class="text-[#9BAAC2] max-w-md font-light italic font-serif-display text-lg" data-i18n="units_quote">
-          “Precision deployments engineered for environments where margin for error does not exist.”
-        </p>
+        <p class="text-[#9BAAC2] max-w-md font-light italic font-serif-display text-lg" data-i18n="units_quote">“Precision deployments engineered for environments where margin for error does not exist.”</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch reveal">
@@ -515,12 +539,10 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#C6A35B]/25">
-            <div class="font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#9BAAC2]" data-i18n="unit_compliance_note">
-              Article 19 Compliant · EN / JP / FR Command
-            </div>
+            <div class="font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#9BAAC2]" data-i18n="unit_compliance_note">Article 19 Compliant · EN / JP / FR Command</div>
             <button type="button" id="toggle-unit-in-dossier-btn" class="btn-gold inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase px-5 py-2.5 cursor-pointer">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span id="toggle-unit-btn-text">Add to Mandate</span>
+              <span id="toggle-unit-btn-icon" class="inline-flex"><i data-lucide="plus" class="w-4 h-4"></i></span>
+              <span id="toggle-unit-btn-text">Include in Inquiry</span>
             </button>
           </div>
         </div>
@@ -536,14 +558,12 @@
           <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#A3803C] mb-3" data-i18n="portal_eyebrow">03 // Digital Infrastructure</div>
           <h2 class="font-serif-display text-3xl sm:text-5xl font-medium" data-i18n="portal_title">VRX Portal Ecosystem</h2>
         </div>
-        <p class="text-[#4E5B70] text-sm sm:text-base max-w-xl" data-i18n="portal_lead">
-          A proprietary operational command platform connecting clients, field agents, and Toranomon leadership across three mission-critical workflows.
-        </p>
+        <p class="text-[#4E5B70] text-sm sm:text-base max-w-xl" data-i18n="portal_lead">A proprietary operational command platform connecting clients, field agents, and Toranomon leadership across three mission-critical workflows.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <!-- 3 Interactive Function Tabs -->
-        <div class="lg:col-span-5 flex flex-col gap-3" id="portal-module-tabs"></div>
+        <div class="lg:col-span-5 flex flex-col gap-3" id="portal-module-tabs" role="tablist" aria-label="VRX Portal Modules"></div>
 
         <!-- Live Interactive Portal Preview Window (Navy & Gold UI) -->
         <div class="lg:col-span-7 bg-[#081224] text-[#F4F1EA] border border-[#C6A35B]/45 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
@@ -562,9 +582,7 @@
           </div>
 
           <div class="pt-6 mt-6 border-t border-[#C6A35B]/25 flex flex-wrap items-center justify-between gap-4">
-            <div class="font-mono-code text-[10px] tracking-[0.16em] uppercase text-[#9BAAC2]" data-i18n="portal_access_note">
-              Encrypted Access · Accredited Principals &amp; Agents
-            </div>
+            <div class="font-mono-code text-[10px] tracking-[0.16em] uppercase text-[#9BAAC2]" data-i18n="portal_access_note">Encrypted Access · Accredited Principals &amp; Agents</div>
             <a href="https://portal.vector-risk-exclusive.com" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] uppercase px-5 py-2.5">
               <i data-lucide="lock" class="w-3.5 h-3.5"></i>
               <span data-i18n="portal_cta">Access Portal Dashboard</span>
@@ -580,7 +598,7 @@
             <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#A3803C] mb-2" data-i18n="sectors_eyebrow">04 // Operational Reach</div>
             <h2 class="font-serif-display text-3xl sm:text-4xl font-medium" data-i18n="sectors_title">Japan-Based, Globally Deployable</h2>
           </div>
-          <div class="flex flex-wrap gap-2" id="sector-buttons"></div>
+          <div class="flex flex-wrap gap-2" id="sector-buttons" role="tablist" aria-label="Operational Regions"></div>
         </div>
 
         <div class="bg-white border border-[#E5E0D5] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-sm">
@@ -605,9 +623,7 @@
                 <span class="font-medium text-[#A3803C]">24 / 7 / 365</span>
               </div>
             </div>
-            <button type="button" id="select-sector-for-form-btn" class="btn-outline-gold w-full text-center font-mono-code text-[11px] tracking-[0.14em] uppercase py-2.5 cursor-pointer" data-i18n="sector_select_cta">
-              Assign Sector to Inquiry
-            </button>
+            <button type="button" id="select-sector-for-form-btn" class="btn-outline-gold w-full text-center font-mono-code text-[11px] tracking-[0.14em] uppercase py-2.5 cursor-pointer" data-i18n="sector_select_cta">Assign Sector to Inquiry</button>
           </div>
         </div>
       </div>
@@ -620,9 +636,7 @@
       <div class="mb-12">
         <div class="font-mono-code text-[11px] tracking-[0.26em] uppercase text-[#A3803C] mb-3" data-i18n="proto_eyebrow">05 // Private Consultation</div>
         <h2 class="font-serif-display text-3xl sm:text-5xl font-medium mb-3" data-i18n="proto_title">Request a Private Consultation</h2>
-        <p class="text-[#4E5B70] text-sm sm:text-base max-w-2xl" data-i18n="proto_subtitle">
-          Select the services relevant to your requirements. Your summary updates live and is handled directly by our Toranomon leadership team.
-        </p>
+        <p class="text-[#4E5B70] text-sm sm:text-base max-w-2xl" data-i18n="proto_subtitle">Select the services relevant to your requirements. Your summary updates live and is handled directly by our Toranomon leadership team.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -641,11 +655,11 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="input-principal" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5" data-i18n="form_entity_label">Name or Organization</label>
+              <label for="input-principal" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_entity_label">Name or Organization</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
               <input id="input-principal" name="entity" type="text" required placeholder="Maison / Family Office / Executive" class="vrx-input w-full px-3.5 py-2.5 text-sm" />
             </div>
             <div>
-              <label for="input-email" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5" data-i18n="form_email_label">Business Email</label>
+              <label for="input-email" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_email_label">Business Email</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
               <input id="input-email" name="email" type="email" required placeholder="office@maison.com" class="vrx-input w-full px-3.5 py-2.5 text-sm" />
             </div>
           </div>
@@ -654,30 +668,37 @@
             <div>
               <label for="input-city" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5" data-i18n="form_city_label">Primary Location</label>
               <select id="input-city" name="city" class="vrx-input w-full px-3.5 py-2.5 text-sm">
-                <option value="japan" data-i18n="opt_japan">Japan (Tokyo, Kyoto, Osaka, Sapporo, Okinawa &amp; Nationwide)</option>
-                <option value="asia" data-i18n="opt_asia">Asia-Pacific (Regional Deployment)</option>
-                <option value="worldwide" data-i18n="opt_worldwide">Worldwide (International Close Protection &amp; Advisory)</option>
+                <option value="japan" data-i18n="opt_japan">Japan — Nationwide (Tokyo HQ)</option>
+                <option value="asia" data-i18n="opt_asia">Asia-Pacific — Regional</option>
+                <option value="worldwide" data-i18n="opt_worldwide">Worldwide — International</option>
               </select>
             </div>
             <div>
               <label for="input-timeline" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5" data-i18n="form_urgency_label">Expected Timeframe</label>
               <select id="input-timeline" name="timeline" class="vrx-input w-full px-3.5 py-2.5 text-sm">
                 <option value="immediate" data-i18n="urg_imm">Immediate (&lt; 48h)</option>
-                <option value="planned" data-i18n="urg_plan">Planned (2–4 weeks)</option>
+                <option value="planned" selected data-i18n="urg_plan">Planned (2–4 weeks)</option>
                 <option value="retainer" data-i18n="urg_ret">Annual Retainer</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label for="input-scope" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5" data-i18n="form_scope_label">Project Details &amp; Requirements</label>
+            <label for="input-scope" class="block font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#4E5B70] mb-1.5"><span data-i18n="form_scope_label">Project Details &amp; Requirements</span> <span class="text-[#A3803C]" aria-hidden="true">*</span></label>
             <textarea id="input-scope" name="scope" rows="3" required placeholder="Dates, locations, number of guests or sites, and any specific expectations..." class="vrx-input w-full px-3.5 py-2.5 text-sm"></textarea>
           </div>
+
+          <div id="form-error-banner" role="alert" aria-live="polite" class="hidden p-3.5 border border-red-300 bg-red-50 text-red-900 text-xs leading-relaxed"></div>
 
           <button type="submit" id="submit-btn" class="btn-gold w-full py-3.5 text-xs font-semibold tracking-[0.2em] uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
             <span id="submit-btn-label" data-i18n="form_submit">Send Consultation Request</span>
           </button>
+
+          <p class="text-[11px] text-[#4E5B70] leading-relaxed pt-1 flex flex-wrap items-center justify-between gap-2">
+            <span data-i18n="form_nda_note">Strict confidentiality guaranteed (NDA available upon request).</span>
+            <span><span data-i18n="form_direct_label">Direct desk:</span> <a href="mailto:jpalmieri@vector-risk-sec.com" class="font-mono-code text-[#8A6A28] hover:underline">jpalmieri@vector-risk-sec.com</a></span>
+          </p>
         </form>
 
         <!-- Live Dossier Summary Card (Signature Navy & Gold Business Card Anchor) -->
@@ -697,7 +718,7 @@
           <div id="dossier-live-view" class="space-y-5 text-sm">
             <div>
               <div class="font-mono-code text-[10px] tracking-[0.18em] uppercase text-[#9BAAC2] mb-1" data-i18n="dossier_profile">Client</div>
-              <div id="summary-profile" class="font-serif-display text-xl text-[#F7F5F0]">Luxury Maison &amp; High Jewelry</div>
+              <div id="summary-profile" class="font-serif-display text-xl text-[#F7F5F0]">Luxury Maison & High Jewelry</div>
               <div id="summary-entity" class="text-xs text-[#C6A35B] mt-0.5">—</div>
             </div>
 
@@ -709,11 +730,11 @@
             <div class="grid grid-cols-2 gap-4 pt-3 border-t border-[#C6A35B]/20 text-xs">
               <div>
                 <div class="font-mono-code text-[10px] tracking-[0.16em] uppercase text-[#9BAAC2] mb-1" data-i18n="dossier_sector">Location</div>
-                <div id="summary-city" class="font-medium text-[#F7F5F0]">Tokyo</div>
+                <div id="summary-city" class="font-medium text-[#F7F5F0]">Japan</div>
               </div>
               <div>
                 <div class="font-mono-code text-[10px] tracking-[0.16em] uppercase text-[#9BAAC2] mb-1" data-i18n="dossier_timeline">Timeframe</div>
-                <div id="summary-timeline" class="font-medium text-[#C6A35B]">Immediate (&lt; 48h)</div>
+                <div id="summary-timeline" class="font-medium text-[#C6A35B]">Planned (2–4 weeks)</div>
               </div>
             </div>
 
@@ -728,12 +749,8 @@
               <span data-i18n="conf_badge">REQUEST RECEIVED</span>
             </div>
             <h3 class="font-serif-display text-2xl text-[#F7F5F0]" data-i18n="conf_title">Thank You — Request Received.</h3>
-            <p class="text-xs text-[#B8C4D8] leading-relaxed" data-i18n="conf_desc">
-              Your request has been received by our team in Toranomon, Tokyo. A dedicated director will reply promptly in your preferred language.
-            </p>
-            <button type="button" id="reset-mandate-btn" class="btn-outline-gold font-mono-code text-[11px] tracking-[0.16em] uppercase px-4 py-2 cursor-pointer" data-i18n="conf_reset">
-              New Inquiry
-            </button>
+            <p class="text-xs text-[#B8C4D8] leading-relaxed" data-i18n="conf_desc">Your request has been received by our team in Toranomon, Tokyo. A dedicated director will reply promptly in your preferred language.</p>
+            <button type="button" id="reset-mandate-btn" class="btn-outline-gold font-mono-code text-[11px] tracking-[0.16em] uppercase px-4 py-2 cursor-pointer" data-i18n="conf_reset">New Inquiry</button>
           </div>
         </aside>
       </div>
@@ -749,36 +766,25 @@
         <div>
           <div class="font-serif-display text-xl tracking-[0.16em] uppercase text-[#F7F5F0]">VRX · Vector Risk Exclusive</div>
           <div class="font-mono-code text-[11px] text-[#9BAAC2] mt-0.5">Vector Risk Management K.K. (VRX Division) — Toranomon, Minato-ku, Tokyo.</div>
-          <button type="button" id="replay-intro-btn" class="mt-2 font-mono-code text-[10px] tracking-[0.18em] uppercase text-[#C6A35B]/80 hover:text-[#DFC386] transition-colors cursor-pointer">↻ Replay Opening</button>
+          <button type="button" id="replay-intro-btn" class="mt-2 inline-flex items-center gap-1.5 font-mono-code text-[10px] tracking-[0.18em] uppercase text-[#C6A35B]/85 hover:text-[#DFC386] transition-colors cursor-pointer"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="replay_opening">Replay Opening</span></button>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-6 font-mono-code text-[11px] tracking-[0.14em] uppercase text-[#9BAAC2]">
-        <a href="legal.html" class="hover:text-[#C6A35B] transition-colors" data-i18n="foot_legal">Legal Notice</a>
-        <a href="privacy.html" class="hover:text-[#C6A35B] transition-colors" data-i18n="foot_privacy">Privacy Policy</a>
-        <a href="compliance.html" class="hover:text-[#C6A35B] transition-colors" data-i18n="foot_compliance">Article 19 Compliance</a>
+        <a href="legal.html?lang=en" class="hover:text-[#C6A35B] transition-colors" data-i18n="foot_legal">Legal Notice</a>
+        <a href="privacy.html?lang=en" class="hover:text-[#C6A35B] transition-colors" data-i18n="foot_privacy">Privacy Policy</a>
+        <a href="compliance.html?lang=en" class="hover:text-[#C6A35B] transition-colors" data-i18n="foot_compliance">Article 19 Compliance</a>
       </div>
     </div>
   </footer>
 
-  <!-- LEGAL MODAL (Canvas Preview; Production ZIP links to legal.html / privacy.html / compliance.html) -->
-  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#050C18]/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0A1628] text-[#F4F1EA] border border-[#C6A35B]/45 max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
-      <button type="button" id="close-modal-btn" class="absolute top-4 right-4 text-[#9BAAC2] hover:text-[#C6A35B] cursor-pointer" aria-label="Close">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <div id="modal-eyebrow" class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#C6A35B] mb-2">VECTOR RISK MANAGEMENT K.K.</div>
-      <h3 id="modal-title" class="font-serif-display text-2xl sm:text-3xl font-medium mb-3">Legal Notice</h3>
-      <div id="modal-body" class="text-sm text-[#B8C4D8] leading-relaxed space-y-4"></div>
-    </div>
-  </div>
 
   <script>
     const I18N = {
       en: {
         pillar_1_val: "Japan-Based · Worldwide Deployment",
-        opt_japan: "Japan (Tokyo, Kyoto, Osaka, Sapporo, Okinawa & Nationwide)",
-        opt_asia: "Asia-Pacific (Regional Deployment)",
-        opt_worldwide: "Worldwide (International Close Protection & Advisory)",
+        opt_japan: "Japan — Nationwide (Tokyo HQ)",
+        opt_asia: "Asia-Pacific — Regional",
+        opt_worldwide: "Worldwide — International",
         nav_heritage: "Authority",
         nav_units: "Special Units",
         nav_platform: "Platform",
@@ -801,7 +807,7 @@
         heritage_eyebrow: "01 // Institutional Authority & Savoir-Faire",
         heritage_title: "Institutional Rigor, French Flair.",
         heritage_lead: "Headquartered in Toranomon, Minato-ku — steps from Japan's National Police Agency and Ministry of Defense — VRX is the exclusive division of Vector Risk Management K.K., blending the discreet elegance of Parisian luxury Maisons with special-unit operational discipline.",
-        fig0_code: "FIG. 01 // HIGH-JEWELRY MAISONS & FLAGSHIPS",
+        fig0_code: "FIG. 00 // HIGH-JEWELRY MAISONS & FLAGSHIPS",
         fig0_title: "Place Vendôme Standards Across Japan.",
         fig0_desc: "Our core mandate serves France's premier High-Jewelry Maisons and iconic luxury houses across Ginza, Omotesando, Osaka, and Kyoto — from daily flagship protection and private Gaisho salons to international high-jewelry exhibitions.",
         tag_hj_1: "High-Jewelry Salons",
@@ -828,7 +834,7 @@
         units_quote: "“Precision deployments engineered for environments where margin for error does not exist.”",
         unit_compliance_note: "Article 19 Compliant · EN / JP / FR Command",
         btn_add_unit: "Include in Inquiry",
-        btn_added_unit: "Included in Inquiry ✓",
+        btn_added_unit: "Included in Inquiry",
         portal_eyebrow: "03 // Digital Infrastructure",
         portal_title: "VRX Portal Ecosystem",
         portal_lead: "A proprietary operational command platform connecting clients, field agents, and Toranomon leadership across three mission-critical workflows.",
@@ -868,6 +874,14 @@
         foot_legal: "Legal Notice",
         foot_privacy: "Privacy Policy",
         foot_compliance: "Article 19 Compliance",
+        intro_skip: "[ Enter Directly ]",
+        replay_opening: "Replay Opening",
+        tag_cp_1: "UHNWI & VIP",
+        tag_cp_2: "Bespoke Details",
+        tag_cp_3: "EN · JP · FR",
+        form_nda_note: "Strict confidentiality guaranteed (NDA available upon request).",
+        form_direct_label: "Direct desk:",
+        form_error_msg: "We could not transmit your request automatically. Please try again or email our Toranomon desk directly at jpalmieri@vector-risk-sec.com.",
         profiles: [
           { id: "luxury", label: "Luxury Maison & High Jewelry" },
           { id: "uhnwi", label: "UHNWI & Family Office" },
@@ -876,9 +890,9 @@
       },
       jp: {
         pillar_1_val: "日本拠点 · 世界各国へ展開可能",
-        opt_japan: "日本全域（東京・京都・大阪・札幌・沖縄ほか全国）",
-        opt_asia: "アジア太平洋地域（リージョナル展開）",
-        opt_worldwide: "ワールドワイド（国際身辺警護・アドバイザリー）",
+        opt_japan: "日本全域（東京本部・全国対応）",
+        opt_asia: "アジア太平洋（リージョナル展開）",
+        opt_worldwide: "ワールドワイド（国際展開）",
         nav_heritage: "沿革と美学",
         nav_units: "特別ユニット",
         nav_platform: "ポータル基盤",
@@ -901,16 +915,16 @@
         heritage_eyebrow: "01 // 組織的権威とサヴォアフェール",
         heritage_title: "厳格なる規律、フランス流の洗練。",
         heritage_lead: "警察庁・防衛省近接の東京都港区虎ノ門に本拠を構えるVector Risk Management株式会社の特別部門「VRX」。パリのメゾンが求める品格と特別ユニットの規律を融合しています。",
-        fig0_code: "FIG. 01 // ハイジュエリーメゾン・旗艦店警護",
+        fig0_code: "FIG. 00 // ハイジュエリーメゾン・旗艦店警護",
         fig0_title: "ヴァンドーム広場の基準を、日本全国へ。",
         fig0_desc: "銀座・表参道・大阪・京都におけるフランス屈指のハイジュエリーメゾンおよびラグジュアリー旗艦店の警護を中核としています。常駐警備、外商プライベートサロン、国際展示会まで一貫対応します。",
         tag_hj_1: "ハイジュエリーサロン",
         tag_hj_2: "旗艦店常駐警備",
         tag_hj_3: "外商・VIPガラ",
-        fig1_code: "FIG. 01 // EXECUTIVE PROTECTION",
+        fig1_code: "FIG. 01 // エグゼクティブ身辺警護",
         fig1_title: "エグゼクティブ身辺警護",
         fig1_desc: "UHNWIファミリー、グローバル経営陣、要人のための極めて静粛かつ洗練されたオーダーメイド身辺警護を日本全国で展開。",
-        fig2_code: "FIG. 02 // VENDÔME STANDARD",
+        fig2_code: "FIG. 02 // ヴァンドーム基準",
         fig2_title: "ヴァンドーム基準・メゾン警護",
         fig2_desc: "パリ・ヴァンドーム広場の最高水準ホスピタリティを銀座・表参道・大阪・京都へ。旗艦店、プライベートサロン、VIP展示会に調和する品格ある警護。",
         fig_explore: "特別ユニットを見る →",
@@ -923,14 +937,14 @@
         cred_3_eyebrow: "ドクトリン",
         cred_3_title: "気配なき存在、絶対的統制",
         cred_3_desc: "ラグジュアリーな接遇空間に溶け込みながら、有事には即座に決断・対応する警護態勢。",
-        units_eyebrow: "02 // Special Units",
+        units_eyebrow: "02 // 特別ユニット",
         units_title: "特別作戦ユニット・専門ミッション",
         units_quote: "「一切の誤差が許されない環境のために設計された精密な展開。」",
         unit_compliance_note: "警備業法第19条準拠 · 英日仏コマンド",
         btn_add_unit: "ご相談に追加",
-        btn_added_unit: "追加済み ✓",
+        btn_added_unit: "ご相談に追加済み",
         portal_eyebrow: "03 // デジタル指揮基盤",
-        portal_title: "VRX Portal Ecosystem",
+        portal_title: "VRXポータル・エコシステム",
         portal_lead: "クライアント、現場エージェント、虎ノ門司令部を3つの実務機能で直結する独自クラウドポータル。",
         portal_access_note: "暗号化アクセス · 認定クライアント・エージェント専用",
         portal_cta: "ポータルへアクセス",
@@ -968,6 +982,14 @@
         foot_legal: "法的表記",
         foot_privacy: "プライバシー",
         foot_compliance: "第19条コンプライアンス",
+        intro_skip: "[ 直接サイトへ ]",
+        replay_opening: "オープニングを再生",
+        tag_cp_1: "UHNWI・VIP",
+        tag_cp_2: "オーダーメイド警護",
+        tag_cp_3: "英・日・仏対応",
+        form_nda_note: "厳格な守秘義務のもと対応いたします（秘密保持契約書・NDA締結可）。",
+        form_direct_label: "直通窓口：",
+        form_error_msg: "自動送信を完了できませんでした。再度お試しいただくか、虎ノ門本部直通（jpalmieri@vector-risk-sec.com）まで直接メールにてご連絡ください。",
         profiles: [
           { id: "luxury", label: "ラグジュアリーメゾン・宝飾" },
           { id: "uhnwi", label: "UHNWI・ファミリーオフィス" },
@@ -976,9 +998,9 @@
       },
       fr: {
         pillar_1_val: "Basé au Japon · Déployable à l'International",
-        opt_japan: "Japon (Tokyo, Kyoto, Osaka, Sapporo, Okinawa & tout le pays)",
-        opt_asia: "Asie-Pacifique (Déploiement Régional)",
-        opt_worldwide: "International / Worldwide (Protection Rapprochée & Conseil)",
+        opt_japan: "Japon — Couverture Nationale",
+        opt_asia: "Asie-Pacifique — Régional",
+        opt_worldwide: "International — Monde",
         nav_heritage: "Autorité",
         nav_units: "Unités Spéciales",
         nav_platform: "Plateforme",
@@ -1001,16 +1023,16 @@
         heritage_eyebrow: "01 // Autorité Institutionnelle & Savoir-Faire",
         heritage_title: "Rigueur Institutionnelle, Élégance Française.",
         heritage_lead: "Implantée à Toranomon (Minato-ku), à deux pas de l'Agence Nationale de Police et du Ministère de la Défense, VRX est la division exclusive de Vector Risk Management K.K., alliant la discrétion des grandes Maisons parisiennes à la rigueur d'unités spécialisées.",
-        fig0_code: "FIG. 01 // HAUTE JOAILLERIE & MAISONS DE LUXE",
+        fig0_code: "FIG. 00 // HAUTE JOAILLERIE & MAISONS DE LUXE",
         fig0_title: "Les Standards de la Place Vendôme au Japon.",
         fig0_desc: "Notre cœur de métier accompagne les grandes Maisons françaises de haute joaillerie et maisons de luxe iconiques à Ginza, Omotesando, Osaka et Kyoto : protection quotidienne de flagships, salons privés Gaisho et expositions internationales.",
         tag_hj_1: "Salons Haute Joaillerie",
         tag_hj_2: "Boutiques Flagships",
         tag_hj_3: "Gaisho & Galas VIP",
-        fig1_code: "FIG. 01 // EXECUTIVE PROTECTION",
+        fig1_code: "FIG. 01 // PROTECTION RAPPROCHÉE",
         fig1_title: "Protection Rapprochée de Haute Précision",
         fig1_desc: "Dispositifs sur mesure et présence discrète pour les familles UHNWI, dirigeants internationaux et dignitaires en déplacement au Japon.",
-        fig2_code: "FIG. 02 // VENDÔME STANDARD",
+        fig2_code: "FIG. 02 // STANDARD VENDÔME",
         fig2_title: "Exigence Place Vendôme & Maisons de Luxe",
         fig2_desc: "Les codes d'excellence de la haute joaillerie parisienne appliqués à Ginza, Omotesando, Osaka et Kyoto : flagships, salons privés et expositions VIP.",
         fig_explore: "Explorer les Unités →",
@@ -1028,9 +1050,9 @@
         units_quote: "« Des déploiements de précision conçus pour les environnements où la marge d'erreur n'existe pas. »",
         unit_compliance_note: "Conformité Article 19 · Commandement EN / JP / FR",
         btn_add_unit: "Ajouter à ma demande",
-        btn_added_unit: "Ajouté à ma demande ✓",
+        btn_added_unit: "Ajouté à ma demande",
         portal_eyebrow: "03 // Infrastructure Digitale",
-        portal_title: "VRX Portal Ecosystem",
+        portal_title: "Écosystème VRX Portal",
         portal_lead: "Une plateforme opérationnelle propriétaire reliant clients, agents de terrain et commandement de Toranomon autour de trois fonctions clés.",
         portal_access_note: "Accès Chiffré · Mandants & Agents Accrédités",
         portal_cta: "Accéder au Portail",
@@ -1059,7 +1081,7 @@
         dossier_profile: "Client",
         dossier_units: "Services Sélectionnés",
         dossier_sector: "Localisation",
-        dossier_timeline: "Timeframe",
+        dossier_timeline: "Échéance",
         dossier_footer_note: "Traité directement et confidentiellement par notre direction à Toranomon, Minato-ku, Tokyo.",
         conf_badge: "DEMANDE REÇUE",
         conf_title: "Merci — Demande Bien Reçue.",
@@ -1068,6 +1090,14 @@
         foot_legal: "Mentions Légales",
         foot_privacy: "Confidentialité",
         foot_compliance: "Conformité Art. 19",
+        intro_skip: "[ Accéder Directement ]",
+        replay_opening: "Rejouer l'Ouverture",
+        tag_cp_1: "UHNWI & VIP",
+        tag_cp_2: "Dispositifs Sur Mesure",
+        tag_cp_3: "EN · JP · FR",
+        form_nda_note: "Confidentialité absolue garantie (accord de confidentialité NDA disponible sur demande).",
+        form_direct_label: "Contact direct :",
+        form_error_msg: "La transmission automatique a échoué. Veuillez réessayer ou écrire directement à notre direction à Toranomon : jpalmieri@vector-risk-sec.com.",
         profiles: [
           { id: "luxury", label: "Maison de Luxe & Joaillerie" },
           { id: "uhnwi", label: "UHNWI & Family Office" },
@@ -1239,7 +1269,7 @@
           ]
         },
         jp: {
-          title: "Security Consulting（セキュリティコンサルティング）",
+          title: "セキュリティコンサルティング",
           tag: "戦略的リスク助言・警備設計",
           hudTitle: "ARCHITECTURE // リスク設計マトリクス",
           hudMetric: "範囲：TVRA・ガバナンス・保安設計",
@@ -1252,7 +1282,7 @@
           ]
         },
         fr: {
-          title: "Security Consulting",
+          title: "Conseil en Sûreté",
           tag: "CONSEIL STRATÉGIQUE & ARCHITECTURE SÛRETÉ",
           hudTitle: "ARCHITECTURE // MATRICE DE RISQUES",
           hudMetric: "PORTÉE : TVRA · GOUVERNANCE · DESIGN",
@@ -1283,7 +1313,7 @@
           ]
         },
         jp: {
-          title: "Executive Protection（要人警護・身辺警護）",
+          title: "要人警護・身辺警護",
           tag: "身辺警護 · 日本全国・海外随行",
           hudTitle: "POSTURE // プロテクティブリング",
           hudMetric: "展開：日本・アジア・ワールドワイド",
@@ -1296,7 +1326,7 @@
           ]
         },
         fr: {
-          title: "Executive Protection",
+          title: "Protection Rapprochée",
           tag: "PROTECTION RAPPROCHÉE · JAPON & MONDE",
           hudTitle: "DISPOSITIF // ANNEAU DE PROTECTION",
           hudMetric: "DÉPLOIEMENT : JAPON · ASIE · MONDE",
@@ -1327,7 +1357,7 @@
           ]
         },
         jp: {
-          title: "Luxury & Jewelry Maisons（ハイジュエリー・メゾン警護）",
+          title: "ハイジュエリー・メゾン警護",
           tag: "旗艦店・プライベートサロン・ガラ",
           hudTitle: "SALON // ハイジュエリー警護区画",
           hudMetric: "態勢：メゾン接遇調和型セキュリティ",
@@ -1340,7 +1370,7 @@
           ]
         },
         fr: {
-          title: "Luxury & Jewelry Maisons",
+          title: "Maisons de Luxe & Joaillerie",
           tag: "FLAGSHIPS, SALONS HAUTE JOAILLERIE & GALAS",
           hudTitle: "SALON // PÉRIMÈTRE HAUTE JOAILLERIE",
           hudMetric: "POSTURE : DISCRÉTION & CODES DU LUXE",
@@ -1371,7 +1401,7 @@
           ]
         },
         jp: {
-          title: "Safe Transport（要人安全輸送）",
+          title: "要人安全輸送",
           tag: "エグゼクティブ輸送・コンボイ編成",
           hudTitle: "TELEMETRY // コンボイ隊形監視",
           hudMetric: "車両編成：新型アルファード / Vクラス",
@@ -1384,7 +1414,7 @@
           ]
         },
         fr: {
-          title: "Safe Transport",
+          title: "Transport Sécurisé",
           tag: "MOBILITÉ EXÉCUTIVE & CONVOIS",
           hudTitle: "TÉLÉMÉTRIE // CONVOI SÉCURISÉ",
           hudMetric: "FLOTTE : ALPHARD & MERCEDES CLASSE V",
@@ -1428,7 +1458,7 @@
           ]
         },
         fr: {
-          title: "TSCM",
+          title: "TSCM · Contre-Mesures",
           tag: "CONTRE-MESURES ÉLECTRONIQUES",
           hudTitle: "ANALYSE // BALAYAGE SPECTRE RF",
           hudMetric: "CONTRÔLE : RF · ACOUSTIQUE · OPTIQUE",
@@ -1459,7 +1489,7 @@
           ]
         },
         jp: {
-          title: "Technical Security（技術警備・CCTV）",
+          title: "技術警備・閉域CCTV",
           tag: "閉域CCTV・防盗金庫エンジニアリング",
           hudTitle: "PERIMETER // 独立閉域ネットワーク",
           hudMetric: "構成：モバイルNVR・外部通信完全遮断",
@@ -1472,7 +1502,7 @@
           ]
         },
         fr: {
-          title: "Technical Security",
+          title: "Sécurité Technique",
           tag: "CCTV RÉSEAU FERMÉ & COFFRES",
           hudTitle: "PÉRIMÈTRE // RÉSEAU LOCAL ISOLÉ",
           hudMetric: "ARCHITECTURE : NVR MOBILE · ZERO WAN",
@@ -1503,7 +1533,7 @@
           ]
         },
         jp: {
-          title: "Counter Surveillance（カウンターサーベイランス）",
+          title: "カウンターサーベイランス",
           tag: "尾行検知・保護インテリジェンス",
           hudTitle: "WATCH // 尾行・監視検知レーダー",
           hudMetric: "プロトコル：SDR経路・事前チェックポイント",
@@ -1516,7 +1546,7 @@
           ]
         },
         fr: {
-          title: "Counter Surveillance",
+          title: "Contre-Surveillance",
           tag: "CONTRE-FILATURE & DÉTECTION",
           hudTitle: "VEILLE // DÉTECTION DE FILATURE",
           hudMetric: "PROTOCOLE : SDR & POINTS DE CONTRÔLE",
@@ -1547,7 +1577,7 @@
           ]
         },
         jp: {
-          title: "Cyber Security（サイバーセキュリティ）",
+          title: "サイバーセキュリティ",
           tag: "エグゼクティブ向けデジタル防御",
           hudTitle: "ENCRYPTION // ゼロトラスト通信網",
           hudMetric: "対象：役員端末・暗号化通信基盤",
@@ -1560,7 +1590,7 @@
           ]
         },
         fr: {
-          title: "Cyber Security",
+          title: "Cybersécurité",
           tag: "DÉFENSE NUMÉRIQUE DIRIGEANTS",
           hudTitle: "CHIFFREMENT // ARCHITECTURE ZERO-TRUST",
           hudMetric: "CANAUX : TERMINAUX & COMMS CHIFFRÉES",
@@ -1578,7 +1608,7 @@
         code: "UNIT 09",
         icon: "search-check",
         en: {
-          title: "Investigations Dept",
+          title: "Investigations Department",
           tag: "CORPORATE INVESTIGATIONS & DUE DILIGENCE",
           hudTitle: "INTELLIGENCE // LINK & RISK ANALYSIS",
           hudMetric: "SCOPE: DUE DILIGENCE · INQUIRIES",
@@ -1591,7 +1621,7 @@
           ]
         },
         jp: {
-          title: "Investigations Dept（調査・デューデリジェンス）",
+          title: "企業調査・デューデリジェンス",
           tag: "企業調査・デューデリジェンス",
           hudTitle: "INTELLIGENCE // リンク・リスク解析",
           hudMetric: "範囲：デューデリジェンス・事実検証",
@@ -1604,7 +1634,7 @@
           ]
         },
         fr: {
-          title: "Investigations Dept",
+          title: "Enquêtes & Due Diligence",
           tag: "ENQUÊTES & DUE DILIGENCE",
           hudTitle: "ANALYSE // CARTOGRAPHIE DES RISQUES",
           hudMetric: "PORTÉE : DUE DILIGENCE · ENQUÊTES",
@@ -1693,25 +1723,21 @@
           tags: ["国際身辺警護", "欧州・中東", "米州主要都市", "24時間一貫保護"]
         },
         fr: {
-          label: "Worldwide",
+          label: "International",
           badge: "THÉÂTRE 03 // INTERNATIONAL",
           name: "International — Protection Rapprochée & Conseil Global",
-          cmd: "Global Desk · Toranomon HQ",
+          cmd: "Desk Global · Siège de Toranomon",
           desc: "Déployables à l'international pour la protection rapprochée, la sécurisation de voyages UHNWI et la coordination avancée en Europe, au Moyen-Orient et aux Amériques — avec un standard unique du départ au retour.",
           tags: ["Protection Internationale", "Europe & Moyen-Orient", "Amériques", "Continuité 24/7"]
         }
       }
     };
 
-    // Strict English default (EN / JP / FR priority)
-    let savedLang = "en";
-    try {
-      const stored = localStorage.getItem("vrx_lang_v2");
-      if (stored && I18N[stored]) savedLang = stored;
-    } catch (e) {}
+    // Dedicated page language (en at /, jp at /jp/, fr at /fr/)
+    const PAGE_LANG = "en";
 
     const state = {
-      lang: savedLang,
+      lang: PAGE_LANG,
       activeUnitId: "security-consulting",
       activePortalId: "deployment",
       activeSectorId: "japan",
@@ -1746,6 +1772,8 @@
         const active = mod.id === state.activePortalId;
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", active ? "true" : "false");
         btn.className = `portal-tab text-left p-5 border border-[#E5E0D5] cursor-pointer ${active ? "active" : "bg-[#FAF8F4] hover:bg-white"}`;
         btn.innerHTML = `
           <div class="flex items-center justify-between gap-3 mb-2">
@@ -1792,20 +1820,6 @@
       `;
       if (window.lucide) lucide.createIcons();
 
-      // Wire Opening Curtain Controls
-      const skipIntroBtn = document.getElementById("intro-skip-btn");
-      if (skipIntroBtn) skipIntroBtn.addEventListener("click", openIntroCurtain);
-      const replayBtn = document.getElementById("replay-intro-btn");
-      if (replayBtn) {
-        replayBtn.addEventListener("click", () => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          setTimeout(playIntroCurtain, 220);
-        });
-      }
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") openIntroCurtain();
-      });
-      playIntroCurtain();
     }
 
     function renderUnitSelector() {
@@ -1864,10 +1878,15 @@
         .join("");
 
       const toggleBtn = document.getElementById("toggle-unit-in-dossier-btn");
+      const iconWrap = document.getElementById("toggle-unit-btn-icon");
+      if (iconWrap) {
+        iconWrap.innerHTML = `<i data-lucide="${isSelected ? "check" : "plus"}" class="w-4 h-4"></i>`;
+      }
       document.getElementById("toggle-unit-btn-text").textContent = isSelected ? t("btn_added_unit") : t("btn_add_unit");
       toggleBtn.className = isSelected
         ? "btn-outline-gold inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase px-5 py-2.5 cursor-pointer"
         : "btn-gold inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase px-5 py-2.5 cursor-pointer";
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderSectors() {
@@ -1878,6 +1897,8 @@
         const isActive = sec.id === state.activeSectorId;
         const b = document.createElement("button");
         b.type = "button";
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", isActive ? "true" : "false");
         b.className = `font-mono-code text-[11px] tracking-[0.16em] uppercase px-4 py-2 border transition-all cursor-pointer ${
           isActive
             ? "bg-[#0A1628] text-[#F7F5F0] border-[#C6A35B]"
@@ -2291,18 +2312,6 @@
       state.animFrameId = requestAnimationFrame(render);
     }
 
-    function openModal(eyebrow, title, bodyHtml) {
-      document.getElementById("modal-eyebrow").textContent = eyebrow;
-      document.getElementById("modal-title").textContent = title;
-      document.getElementById("modal-body").innerHTML = bodyHtml;
-      document.getElementById("modal-backdrop").classList.remove("hidden");
-    }
-
-    function closeModal() {
-      const m = document.getElementById("modal-backdrop");
-      if (m) m.classList.add("hidden");
-    }
-
     let introTimer = null;
     let introCleanupTimer = null;
 
@@ -2342,45 +2351,51 @@
     }
 
     function init() {
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.lang = btn.getAttribute("data-lang");
-          try { localStorage.setItem("vrx_lang_v2", state.lang); } catch (e) {}
-          applyStaticTranslations();
-          renderPortalModules();
-          renderUnitSelector();
-          renderActiveUnitDossier();
-          renderSectors();
-          renderFormControls();
-          updateDossierSummary();
+      // Persist language preference for legal/privacy/compliance subpages
+      try { localStorage.setItem("vrx_lang_v2", state.lang); } catch (e) {}
+      document.querySelectorAll(".lang-btn[data-lang]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const targetLang = link.getAttribute("data-lang");
+          try { localStorage.setItem("vrx_lang_v2", targetLang); } catch (e) {}
         });
       });
 
       const mobileBtn = document.getElementById("mobile-menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
-      mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
-      document.querySelectorAll(".mobile-link").forEach((link) => {
-        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      mobileBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+        mobileBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
       });
-
-      const closeBtn = document.getElementById("close-modal-btn");
-      const backdrop = document.getElementById("modal-backdrop");
-      if (closeBtn) closeBtn.addEventListener("click", closeModal);
-      if (backdrop) backdrop.addEventListener("click", (e) => { if (e.target.id === "modal-backdrop") closeModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
-
-      document.querySelectorAll(".legal-trigger").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const type = btn.getAttribute("data-legal");
-          const map = {
-            legal: ["VECTOR RISK MANAGEMENT K.K.", t("foot_legal"), "<p>Vector Risk Management K.K. (VRX Division) — Toranomon, Minato-ku, Tokyo. In production, this links directly to <code>legal.html</code>.</p>"],
-            privacy: ["CONFIDENTIALITY PROTOCOL", t("foot_privacy"), "<p>All consultations are handled under strict confidentiality. In production, this links directly to <code>privacy.html</code>.</p>"],
-            compliance: ["STATUTORY COMPLIANCE", t("foot_compliance"), "<p>Full compliance with Article 19 of the Japanese Security Services Act. In production, this links directly to <code>compliance.html</code>.</p>"]
-          };
-          const item = map[type] || map.legal;
-          openModal(item[0], item[1], item[2]);
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
         });
       });
+
+      // Wire Opening Curtain Controls ONCE
+      const skipIntroBtn = document.getElementById("intro-skip-btn");
+      if (skipIntroBtn) skipIntroBtn.addEventListener("click", openIntroCurtain);
+      const replayBtn = document.getElementById("replay-intro-btn");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(playIntroCurtain, 220);
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") openIntroCurtain();
+      });
+
+      let introSeen = false;
+      try { introSeen = sessionStorage.getItem("vrx_intro_seen") === "1"; } catch (e) {}
+      if (introSeen) {
+        const intro = document.getElementById("vrx-intro");
+        if (intro) intro.classList.add("intro-done");
+      } else {
+        try { sessionStorage.setItem("vrx_intro_seen", "1"); } catch (e) {}
+        playIntroCurtain();
+      }
 
       document.getElementById("toggle-unit-in-dossier-btn").addEventListener("click", () => {
         const id = state.activeUnitId;
@@ -2428,10 +2443,18 @@
           })
           .join(", ");
 
+        const errorBanner = document.getElementById("form-error-banner");
+        if (errorBanner) {
+          errorBanner.classList.add("hidden");
+          errorBanner.textContent = "";
+        }
+
         const payload = {
           _subject: `VRX Confidential Consultation — ${entity}`,
+          _replyto: email,
           _captcha: "false",
           _template: "table",
+          Language: state.lang.toUpperCase(),
           Principal_Entity: entity,
           Return_Email: email,
           Service_Division: unitsList,
@@ -2441,22 +2464,31 @@
         };
 
         try {
-          await fetch("https://formsubmit.co/ajax/jpalmieri@vector-risk-sec.com", {
+          const res = await fetch("https://formsubmit.co/ajax/jpalmieri@vector-risk-sec.com", {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(payload)
           });
-        } catch (err) {
-          // Graceful fallback preserved for production environments
-        }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json().catch(() => ({}));
+          if (data.success === "false" || data.success === false) {
+            throw new Error(data.message || "Submission rejected");
+          }
 
-        const refNum = Math.floor(1000 + Math.random() * 9000);
-        document.getElementById("dossier-ref").textContent = `REF. VRX-2026-${refNum}`;
-        document.getElementById("dossier-live-view").classList.add("hidden");
-        document.getElementById("dossier-confirmed-view").classList.remove("hidden");
-        submitBtn.disabled = false;
-        submitLabel.textContent = t("form_submit");
-        if (window.lucide) lucide.createIcons();
+          const refNum = Math.floor(1000 + Math.random() * 9000);
+          document.getElementById("dossier-ref").textContent = `REF. VRX-${new Date().getFullYear()}-${refNum}`;
+          document.getElementById("dossier-live-view").classList.add("hidden");
+          document.getElementById("dossier-confirmed-view").classList.remove("hidden");
+        } catch (err) {
+          if (errorBanner) {
+            errorBanner.textContent = t("form_error_msg");
+            errorBanner.classList.remove("hidden");
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = t("form_submit");
+          if (window.lucide) lucide.createIcons();
+        }
       });
 
       document.getElementById("reset-mandate-btn").addEventListener("click", () => {
@@ -2466,19 +2498,27 @@
         updateDossierSummary();
       });
 
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.addEventListener("scroll", () => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         document.getElementById("scroll-progress").style.width = `${Math.min(100, Math.max(0, docHeight > 0 ? (scrollTop / docHeight) * 100 : 0))}%`;
-        const heroImg = document.getElementById("hero-bg-img");
-        if (heroImg && scrollTop < window.innerHeight) {
-          heroImg.style.transform = `scale(1.05) translateY(${scrollTop * 0.14}px)`;
+        if (!prefersReducedMotion) {
+          const heroImg = document.getElementById("hero-bg-img");
+          if (heroImg && scrollTop < window.innerHeight) {
+            heroImg.style.transform = `scale(1.05) translateY(${scrollTop * 0.14}px)`;
+          }
         }
       }, { passive: true });
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
-      }, { threshold: 0.08 });
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.02, rootMargin: "0px 0px -30px 0px" });
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
       applyStaticTranslations();

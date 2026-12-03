@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://vector-risk-exclusive.com/legal.html">
     <link rel="icon" type="image/png" href="assets/icon.png">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -49,7 +49,7 @@
     <!-- Header -->
     <header class="fixed top-0 left-0 w-full z-40 bg-[#070d19]/95 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 sm:h-24 flex items-center justify-between gap-2">
-            <a href="index.html" class="flex items-center gap-2.5 sm:gap-4 group min-w-0">
+            <a href="/" data-home-link="true" class="flex items-center gap-2.5 sm:gap-4 group min-w-0">
                 <img src="assets/vrx-logo.png" alt="VRX Logo" class="h-6 sm:h-8 w-auto object-contain shrink-0">
                 <div class="h-5 sm:h-6 w-[1px] bg-white/15 shrink-0"></div>
                 <div class="flex flex-col truncate">
@@ -64,7 +64,7 @@
                     <option value="jp">JP</option>
                     <option value="fr">FR</option>
                 </select>
-                <a href="index.html" class="px-3 sm:px-5 py-1.5 sm:py-2 editorial-border text-gold text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.25em] uppercase hover:bg-gold hover:text-darkBg transition-all font-mono whitespace-nowrap"
+                <a href="/" data-home-link="true" class="px-3 sm:px-5 py-1.5 sm:py-2 editorial-border text-gold text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.25em] uppercase hover:bg-gold hover:text-darkBg transition-all font-mono whitespace-nowrap"
                    data-en="← Home" data-jp="← ホーム" data-fr="← Accueil">← Home</a>
             </div>
         </div>
@@ -139,17 +139,37 @@
                 const txt = el.getAttribute(`data-${lang}`);
                 if (txt) el.innerHTML = txt;
             });
+            const homeHref = lang === 'jp' ? '/jp/' : (lang === 'fr' ? '/fr/' : '/');
+            document.querySelectorAll('[data-home-link="true"]').forEach(a => {
+                a.setAttribute('href', homeHref);
+            });
+            document.querySelectorAll('footer a[href$=".html"], footer a[href*=".html?"]').forEach(a => {
+                const base = a.getAttribute('href').split('?')[0];
+                a.setAttribute('href', `${base}?lang=${lang}`);
+            });
         }
 
-        const savedLang = localStorage.getItem('vrx_lang');
-        if (savedLang && ['en', 'jp', 'fr'].includes(savedLang)) {
-            langSelect.value = savedLang;
-            applyLanguage(savedLang);
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = params.get('lang');
+        let initialLang = 'en';
+        try {
+            const stored = localStorage.getItem('vrx_lang_v2') || localStorage.getItem('vrx_lang');
+            if (queryLang && ['en', 'jp', 'fr'].includes(queryLang)) {
+                initialLang = queryLang;
+                localStorage.setItem('vrx_lang_v2', queryLang);
+            } else if (stored && ['en', 'jp', 'fr'].includes(stored)) {
+                initialLang = stored;
+            }
+        } catch (e) {
+            if (queryLang && ['en', 'jp', 'fr'].includes(queryLang)) initialLang = queryLang;
         }
+
+        langSelect.value = initialLang;
+        applyLanguage(initialLang);
 
         langSelect.addEventListener('change', function() {
             const lang = this.value;
-            localStorage.setItem('vrx_lang', lang);
+            try { localStorage.setItem('vrx_lang_v2', lang); } catch (e) {}
             applyLanguage(lang);
         });
     </script>
